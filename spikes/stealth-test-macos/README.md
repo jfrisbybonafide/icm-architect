@@ -31,3 +31,15 @@ Also record: macOS version (shown in the box), and each app's version.
   (its "content protected" window option is this same setting).
 - **Hidden in some, not others** → we look at per-app workarounds before committing.
 - **Visible everywhere** → stop; rethink (e.g. phone/iPad companion view).
+
+## Results (first run)
+macOS 27 (build 26A428), MacBook Air.
+
+| Capture | Entire screen | Control (unticked) visible? |
+|---|---|---|
+| Zoom desktop | ✅ hidden | ✅ yes |
+| Google Meet | ✅ hidden | ✅ yes |
+| Teams | not tested (not used) | — |
+
+**Verdict: GREEN LIGHT.** Re-run this spike after every macOS / Zoom / Chrome
+major update — it is our regression check for stealth.
