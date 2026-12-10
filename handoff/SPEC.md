@@ -214,10 +214,26 @@ On Stop:
    "Meeting memory"; contact records updated with last-met + open items.
 5. Post-call window to review/edit everything, and "Export to Drive" button.
 
-### F8b Ask past meetings
-- Spotlight-style window (⌥⇧Space, works outside calls): ask across all past
-  transcripts, notes and the library ("what did we promise X on pricing?").
-  Same retrieval + answer pipeline, cites meeting + timestamp.
+### F8b Past-meeting recall (automatic)
+- **Every transcript is fully indexed**: on save, the whole verbatim transcript is
+  chunked (~60 s windows with speaker labels + timestamps) into the library under
+  "Meeting memory", alongside the notes. Nothing is summary-only.
+- **Import old transcripts**: drag in Zoom/Meet/Otter/Fireflies exports (.vtt, .srt,
+  .txt, .docx, .md) or a Drive folder of them; parsed into meetings with date,
+  title and attendees where available, then indexed the same way.
+- **Automatic at meeting start** (no action needed): from the calendar event
+  (attendees' emails/domains, title) and the chosen playbook, the app runs a recall:
+  1. All past meetings with any of these attendees or their company domain.
+  2. Past meetings of the same playbook type with semantically similar titles/topics.
+  3. Pulls: last meeting summary, open action items (theirs and yours), promises
+     made, questions they asked before, topics that came up repeatedly.
+  Result is shown as a "Last time" section in the pinned brief (≤ 8 bullets, each
+  cited to meeting + timestamp), using one Haiku call over the retrieved chunks.
+- **Automatic during the meeting**: every answer's retrieval includes Meeting memory,
+  boosted ×1.5 for meetings with the same attendees/company, so "as we discussed
+  last time…" answers come from the real transcript.
+- **Manual too**: ⌥⇧Space opens a search box that works in or out of calls
+  ("what did we promise X on pricing?"), same pipeline, cites meeting + timestamp.
 
 ### F9 Library & connectors UI
 - Library: collections, drag/drop, add folder (watch for changes), add repo
@@ -251,7 +267,7 @@ On Stop:
 | Park section | ⌥P |
 | Tailor next section | ⌥T |
 | Start/stop meeting | ⌥⇧M |
-| Ask past meetings | ⌥⇧Space |
+| Search past meetings (manual) | ⌥⇧Space |
 
 ---
 
@@ -396,7 +412,10 @@ to a calendar event appear at its start; web fallback shows "searching…" and c
 **M9 — After the call + memory**
 PostCallService (notes, action items, not-covered sections, detours), transcript
 export, Gmail draft creation, memory indexing, attendee card from memory,
-post-call review window, Ask past meetings (F8b).
+post-call review window, past-meeting recall (F8b): transcript indexing,
+transcript import, automatic "Last time" brief, memory boost in answers.
+*Accept (recall):* import 3 old transcripts with one client; start a meeting with
+that client → "Last time" bullets appear automatically with correct citations.
 *Accept:* end a call → within 60 s notes + full transcript saved, Gmail draft exists
 (not sent), next meeting with same attendee shows last action items.
 
