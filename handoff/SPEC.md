@@ -47,7 +47,7 @@ A playbook is a named, editable object stored in the app:
 | instructions | long text (any length; 5–30+ pages OK) | how to act, tone, answer style, do/don't |
 | script | optional text with `#`/`##` headings | presence ⇒ Teleprompter |
 | attachedDocs | refs to library items | playbook-only knowledge |
-| sources | set of {library, bonafide, drive, gmail, calendar, github, mcp:<name>, web} | which sources to search |
+| sources | set of {library, company, drive, gmail, calendar, github, mcp:<name>, web} | which sources to search |
 | defaults | {answers: auto/hotkey, screenRead: auto/hotkey, model overrides} | pre-fills the setup sheet |
 | voiceExamples | optional text | sample answers in the user's voice |
 | glossary | optional term→definition list | term cards |
@@ -71,8 +71,12 @@ appears automatically when that meeting starts.
 ### 1.4 Context sources (layered for speed)
 1. **Local library** (in-app): drag/drop docs, paste text, add local folders
    (incl. cloned code repos), DB schema files. Primary, always fast.
-2. **Bonafide context pack**: company, voice, verified proof points, pricing
-   references. Imported once as a library collection; shared by all playbooks.
+2. **Company context (Google Drive)**: one or more Drive folders marked
+   "Company context" in Settings (e.g. Bonafide company overview, voice, verified
+   proof points, pricing references). Synced into the local index like any Drive
+   folder; nothing is baked into the app. Docs in folders tagged "authoritative"
+   are the only allowed source for company numbers/claims. Docs tagged "voice"
+   feed the answer-style prefix. Edit the Drive doc → the app picks it up.
 3. **Synced connectors** (background, into the local index): Google Drive folder(s),
    Gmail (recent N days), Google Calendar, GitHub repos (clone + index).
 4. **Live lookup** (slow fallback, only when local retrieval is weak or the user asks):
@@ -155,7 +159,7 @@ first line beneath, progress bar with section ticks, skipped/parked badges.
 2. Hybrid retrieval over sources enabled by the playbook: SQLite FTS5 (BM25) +
    vector cosine, merged with reciprocal rank fusion → top 6 chunks (≤ 2.5k tokens).
 3. Build request: system = [answer-style rules (fixed) + **playbook instructions**
-   + Bonafide voice] marked `cache_control` → stable, cached; then brief, last
+   + company voice docs] marked `cache_control` → stable, cached; then brief, last
    3 min transcript, retrieved chunks with source ids, question.
 4. If best retrieval score is low AND playbook allows web/MCP → enable the
    `web_search` server tool and/or MCP connector for this call; show "searching…".
@@ -169,9 +173,9 @@ SAY: <1–3 natural spoken sentences, in the user's voice>
 Sources: [1] doc title  [2] url
 ```
 - Must be grounded in retrieved sources or web results; if not found: say
-  "Not sure — I'd check X" instead of guessing. Never invent numbers; for Bonafide
-  claims use only the proof-points collection.
-- Voice: playbook `voiceExamples` + Bonafide voice + a few recent snippets of the
+  "Not sure — I'd check X" instead of guessing. Never invent numbers; for company
+  claims use only docs tagged "authoritative".
+- Voice: playbook `voiceExamples` + company voice docs + a few recent snippets of the
   user's own speech from past transcripts (top-3 most similar "Me" utterances).
 
 **Feed:** answers stack newest-on-top; pin, copy, dismiss. Each answer keeps its
@@ -237,7 +241,7 @@ On Stop:
 
 ### F9 Library & connectors UI
 - Library: collections, drag/drop, add folder (watch for changes), add repo
-  (clone URL or local path), paste text, import Bonafide pack. Shows index status.
+  (clone URL or local path), paste text. Shows index status.
 - Code indexing: walk repo honoring `.gitignore`; chunk by function/class when
   possible (tree-sitter optional; fallback: 80-line windows with 10-line overlap);
   index README/docs fully; record path + line for citations.
@@ -312,7 +316,7 @@ action_items, settings, cost_events`.
 
 **LLM client:** direct HTTPS to `api.anthropic.com/v1/messages`, streaming,
 `cache_control: {type: "ephemeral"}` on system blocks (fixed rules + playbook +
-Bonafide pack), server tool `web_search` when enabled, MCP connector
+company voice docs), server tool `web_search` when enabled, MCP connector
 (`mcp_servers`) for remote MCP live lookups. Check current Anthropic docs for
 exact beta headers at implementation time.
 
@@ -386,7 +390,8 @@ playbook; no code change.
 
 **M5 — Knowledge library + retrieval**
 Library UI, chunkers (docs, code, schema), embeddings, FTS5 + vector hybrid,
-Retriever, citations in answers, Bonafide pack import, folder watching.
+Retriever, citations in answers, folder watching, source tags
+(authoritative / voice) on collections.
 *Accept:* ask a question answerable only from an uploaded doc → correct, cited,
 ≤ 1.5 s first token; ask about a function in an indexed repo → correct file:line.
 
@@ -403,7 +408,8 @@ watcher (no LLM until asked).
 question; "what was on the last slide?" answered from screen context.
 
 **M8 — Connectors**
-Google OAuth; Drive folder sync, Gmail recent sync, Calendar events (setup-sheet
+Google OAuth; Drive folder sync incl. "Company context" folders with
+authoritative/voice tags, Gmail recent sync, Calendar events (setup-sheet
 suggestions, scheduled briefs); GitHub token + repo clone/index; remote MCP config;
 web search + MCP live lookup fallback.
 *Accept:* doc added to the Drive folder is answerable within 10 min; briefs attached
@@ -433,6 +439,6 @@ local LLMs. (Architecture leaves seams: providers/protocols for each.)
 
 ## 8. Open items to confirm during build
 - Real onboarding script sample (for M3 fixtures) — user to provide.
-- Bonafide context pack export — user to provide files.
+- Which Drive folder(s) hold company context (Bonafide) — user to point to them in M8.
 - Voice examples (10–20 answers in the user's style) — user to provide.
 - Whether recording-consent disclosure is required for client calls — check policy.

@@ -26,7 +26,8 @@ Start with S0 (M0).
 - Xcode installed (full Xcode, not only the command line tools) plus `brew install xcodegen`.
 - An Anthropic API key (console.anthropic.com) with a monthly spend limit set.
 - A Deepgram API key (free credit to start).
-- For M3: a sample onboarding script. For M5: Bonafide context files.
+- For M3: a sample onboarding script. For M8: the Google Drive folder(s) with
+  Bonafide context (you just point the app at them).
   For tone: 10–20 example answers in your voice.
 - Keys are typed into the app's Settings (stored in Keychain). Never paste them
   into chat.

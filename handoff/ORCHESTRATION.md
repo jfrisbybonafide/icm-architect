@@ -52,7 +52,7 @@ Escalate one step per BLOCKED event.
 | S3 | M3 Teleprompter | **opus-5-5** | §2 F3, §3 Embeddings, §5 | **Yes**: read a script aloud |
 | R3 | Review M3 | sonnet-5-5 | git diff of M3 | no |
 | S4 | M4 playbooks + setup sheet | sonnet-5-5 | §1, §2 F7 (local part) | no |
-| S5 | M5 library + retrieval | **opus-5-5** | §1.4, §2 F9 (local part), §3 Data/Embeddings | **Yes**: load the Bonafide pack and a repo |
+| S5 | M5 library + retrieval | **opus-5-5** | §1.4, §2 F9 (local part), §3 Data/Embeddings | **Yes**: load a few local docs and a repo |
 | S6 | M6 auto answers, detours, terms | sonnet-5-5 | §2 F3 (adaptation), F4, F6 | **Yes**: mock client call |
 | S7 | M7 screen read | sonnet-5-5 | §2 F5 | no |
 | S8 | M8 connectors | sonnet-5-5 | §1.4, §2 F7, F9 (connectors), §3 LLM | **Yes**: Google sign-in, real calendar |
