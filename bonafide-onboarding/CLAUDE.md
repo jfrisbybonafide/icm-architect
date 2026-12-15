@@ -1,0 +1,29 @@
+# Bonafide hospitality onboarding: workspace
+
+This folder runs two workflows end to end from a single local Claude Code session that has **Claude in Chrome** connected (for the control panel and Google Chat) and the **claude.ai connectors** (Atlassian, Google Sheets/Drive, Claude Docs).
+
+| Command | What it does |
+|---|---|
+| `/onboarding-ticket` | Customer success task → crawl check → sheet validation → engineering-sheet rows → Jira ticket in Scoping |
+| `/final-review ADHOC-123` | Expected values → control panel checks → FAQ package check → verdict → Jira comment and status |
+| `/final-review ADHOC-123 post-prod` | After the developer pushes to production: verify the fix, draft the customer chat message |
+
+Start it from this folder so the skills load: `cd bonafide-onboarding && claude --chrome`.
+
+## Files
+- `config.md`: URLs, IDs, statuses and team conventions. Read it at the start of every run.
+- `.claude/skills/final-review/`: `SKILL.md` (the run), `checklist.md` (every check, with UI notes), `verdict-and-comment.md` (what can fail, how the comment reads).
+- `.claude/skills/onboarding-ticket/`: `SKILL.md`, `sheet-rules.md`, `ticket-template.md`.
+- `scripts/check_faq_package.py`: the Orchestration package checks.
+- `runs/<TICKET>/`: per-run working files (expected values, evidence, report). Git-ignored, because it holds customer data.
+- `archive/`: the ADHOC-372 prompts these skills were built from.
+
+## Rules for every run (non-negotiable)
+1. **One approval gate.** Nothing is posted, created, transitioned, reassigned, written to a sheet or sent in chat until the user has seen the exact text or rows and said yes. Show everything at one gate. Do not ask in pieces.
+2. **Jira and Sheets through connectors only.** Never type into Jira or Google Sheets in the browser. In testing, stray keystrokes there fired shortcuts.
+3. **The browser is read-only on the control panel.** Filters, toggles, sorting, showing columns and opening record modals are fine. Never click Truth/Edit/Save, status pills or badges, or the top-bar chat icon. Never open Settings > Auth Key or User Management. Never type unless you have just clicked into a search or filter box and confirmed it has focus. Never use keyboard shortcuts.
+4. **Use your own tab group.** Don't touch the user's other tabs. Clear All and turn Peers off on every page before leaving it.
+5. **Evidence or it didn't happen.** Every PASS records the value seen. If you can't see it, the result is CANNOT VERIFY, not PASS.
+6. **Ticket facts come from Jira, not the screen.** Authors, assignees and statuses come from the Atlassian connector. The browser misread them in testing.
+7. **No secrets in files or chat.** API keys stay in the browser page they're already filled into.
+8. Keep `runs/` out of git.
