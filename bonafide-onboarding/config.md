@@ -12,7 +12,7 @@ Edit this file when something changes. Values marked **TBD** are asked once and 
 | Engineering onboarding sheet | "Customer Onboarding - PROD/DEV", spreadsheet ID `1IsyP51HGX6HS_kQiEV6HCsFQ2t4VY6F3ItwLcTp1zsw` |
 | Hospitality tab | `hospitalityOnboarding` (header in row 1, columns A–AO) |
 | Brand data tab (new customers only) | `brandData` |
-| Crawl-check page | **TBD**: the Scalar API reference page for `POST /v1/instances/{instance_name}/validate-urls`. Ask the user for the URL on first use. |
+| Crawl-check page | https://d1062zunpp347h.cloudfront.net/scalar#POST/v1/instances/{instance_name}/validate-urls (Scalar API reference; the API key header is pre-filled on the page: never copy, show or screenshot it) |
 | Crawl-check instance | `bonafidebot-1` |
 | Crawl-check body | `{"urls": [...], "threads": 8, "timeout": 5, "user_agent": "", "undetected": false}` |
 | Customer chat spaces | Google Chat, named `cs-<customer>` (for example `cs-host-hotels`) |
