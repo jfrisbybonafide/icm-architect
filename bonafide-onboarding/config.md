@@ -12,7 +12,9 @@ Edit this file when something changes. Values marked **TBD** are asked once and 
 | Engineering onboarding sheet | "Customer Onboarding - PROD/DEV", spreadsheet ID `1IsyP51HGX6HS_kQiEV6HCsFQ2t4VY6F3ItwLcTp1zsw` |
 | Hospitality tab | `hospitalityOnboarding` (header in row 1, columns A–AO) |
 | Brand data tab (new customers only) | `brandData` |
-| Crawl-check page | https://d1062zunpp347h.cloudfront.net/scalar#POST/v1/instances/{instance_name}/validate-urls (Scalar API reference; the API key header is pre-filled on the page: never copy, show or screenshot it) |
+| Crawl-check page | https://d1062zunpp347h.cloudfront.net/scalar#POST/v1/instances/{instance_name}/validate-urls (Scalar API reference, used as the fallback) |
+| Crawl-check API (direct) | `POST https://d1062zunpp347h.cloudfront.net/v1/instances/bonafidebot-1/validate-urls` (unconfirmed base path: if it returns 403/404, read the server URL from the Scalar page and update this line) |
+| Crawl-check API key | macOS Keychain, service `bonafide-crawl-api-key`. Read it with `security find-generic-password -s bonafide-crawl-api-key -w`. **Never** print, echo, log, write to a file, or show it in chat. |
 | Crawl-check instance | `bonafidebot-1` |
 | Crawl-check body | `{"urls": [...], "threads": 8, "timeout": 5, "user_agent": "", "undetected": false}` |
 | Customer chat spaces | Google Chat, named `cs-<customer>` (for example `cs-host-hotels`) |

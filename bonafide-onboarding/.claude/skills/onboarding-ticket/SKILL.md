@@ -14,10 +14,25 @@ Read `config.md` and `CLAUDE.md` in the workspace root first. Work in `runs/onbo
 2. Decide **new customer vs additional properties**: does the customer already have rows in `hospitalityOnboarding` (column C)? A new customer also needs brand data (step 3.5).
 
 ## Phase 2: crawl check → `crawl.md`
-1. Open the crawl-check page from `config.md` in Chrome. If it's TBD, ask the user for the URL once and write it into `config.md`.
-2. Set `instance_name` = `bonafidebot-1`. In the request body, set `urls` to the properties' official URLs (keep the other fields as in `config.md`). Do not reveal or copy the API key header; it is already filled in on the page.
-3. Click **Send**. Record each URL's status (OK, Redirect, Error, Timeout, Invalid) and the success rate.
-4. Expected exceptions: hilton.com and hyatt.com pages block the crawler. Mark those as "blocked by brand, use ADHOC-256 approach", not as errors to fix.
+The API key is in the macOS Keychain (see `config.md`). Never print it, echo it, put it in a file, or show it in chat or screenshots.
+
+**Preferred: call the API directly from the shell.** Run it in one command so the key is never shown:
+
+```bash
+curl -sS -X POST "https://d1062zunpp347h.cloudfront.net/v1/instances/bonafidebot-1/validate-urls" \
+  -H "accept: application/json" -H "content-type: application/json" \
+  -H "x-api-key: $(security find-generic-password -s bonafide-crawl-api-key -w)" \
+  -d '{"urls": ["<url 1>", "<url 2>"], "threads": 8, "timeout": 5, "user_agent": "", "undetected": false}'
+```
+
+- If `security` says the item isn't found, stop and tell the user to run the one-time Keychain setup in `CLAUDE.md`.
+- If the call returns 403 or 404, the base path may differ: open the Scalar page in Chrome, read the server URL it shows, update `config.md`, and retry once.
+
+**Fallback: the Scalar page in Chrome.** Open the crawl-check page. Set `instance_name` = `bonafidebot-1`. Click into the `x-api-key` value field, confirm it has focus, and enter the key using the form-input tool (read it with the `security` command; don't paste it into chat or notes). Set the request body `urls`, then click **Send**. Don't take screenshots while the key is visible.
+
+Record each URL's status (OK, Redirect, Error, Timeout, Invalid) and the success rate from the response's "Validation Results" and "Summary".
+
+Expected exceptions: hilton.com and hyatt.com pages block the crawler. Mark those as "blocked by brand, use ADHOC-256 approach", not as errors to fix.
 
 ## Phase 3: sheet rows → `rows.md`
 1. Read the customer-facing sheet with the Sheets connector (not the browser). Find the requested properties' rows.

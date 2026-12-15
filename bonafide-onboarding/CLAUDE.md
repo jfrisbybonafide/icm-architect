@@ -25,5 +25,14 @@ Start it from this folder so the skills load: `cd bonafide-onboarding && claude 
 4. **Use your own tab group.** Don't touch the user's other tabs. Clear All and turn Peers off on every page before leaving it.
 5. **Evidence or it didn't happen.** Every PASS records the value seen. If you can't see it, the result is CANNOT VERIFY, not PASS.
 6. **Ticket facts come from Jira, not the screen.** Authors, assignees and statuses come from the Atlassian connector. The browser misread them in testing.
-7. **No secrets in files or chat.** API keys stay in the browser page they're already filled into.
+7. **No secrets in files or chat.** The crawl-check API key lives only in the macOS Keychain and is read inline by the command that uses it.
 8. Keep `runs/` out of git.
+
+## One-time setup: crawl-check API key
+Store the key in your Keychain (you'll be prompted to paste it; it isn't shown or saved anywhere else):
+
+```bash
+security add-generic-password -s bonafide-crawl-api-key -a "$USER" -w
+```
+
+To replace it later, add `-U` to the same command. To check it's there without showing it: `security find-generic-password -s bonafide-crawl-api-key >/dev/null && echo stored`.
