@@ -19,6 +19,8 @@ Edit this file when something changes. Values marked **TBD** are asked once and 
 | Crawl-check body | `{"urls": [...], "threads": 8, "timeout": 5, "user_agent": "", "undetected": false}` |
 | Customer chat spaces | Google Chat, named `cs-<customer>` (for example `cs-host-hotels`) |
 | Command center | https://claude.ai/artifact/L4YF8pTV4gqBqfi7TCe12k (artifact slug `9a5c1ed6-de75-4e47-a4db-c539db0d3c1d`; queue format in `dashboard/QUEUE.md`) |
+| HubSpot | Account `243812876` (app-na2). Customer Success ticket pipeline `1492255427`: **one ticket per property**, subject `<Property> - <Customer>– Customer Success Onboarding`. Tickets: `https://app-na2.hubspot.com/contacts/243812876/record/0-5/<id>`. Stage IDs in the table below. |
+| HubSpot Jira integration | Ticket properties `si_jira_issue_key`, `si_jira_issue_status`, `si_jira_issue_link` (an installed Jira integration; attach the ADHOC issue to each ticket from the ticket's Jira card in HubSpot; don't write these properties directly) |
 | Context site | https://context.bonafide.ai (updated by the developer at the production push) |
 
 ## hospitalityOnboarding columns
@@ -37,3 +39,18 @@ Proposed → Scoping → To Do → In Development → In QA / Pending Push to QA
 - **Marriott properties** get the Marriott product catalog as a secondary system of record ("Marriott International, Inc. Product Catalog").
 - **Room-level prompts** exist only for the Marriott brand customer. For everyone else, room-type topic paths (`Rooms > {RoomType}`) and `{None}` prompts must return 0 rows.
 - Ad hoc standup: Tuesday, Thursday, Friday. Due dates and assignees are set there.
+
+## HubSpot Customer Success pipeline stages
+| Stage | ID | Onboarding step |
+|---|---|---|
+| NEW CLOSED WON | 2399316718 | Deal closed; welcome email (planned) |
+| Pre Initialization Tasks | 2399316721 | Prep (note: HubSpot treats this stage as *closed*) |
+| Host Kickoff Call (if new Tier 1 and 2) | 4426494692 | Kickoff for Tier 1/2 |
+| Followup Email | 2403540697 | Follow-up sent |
+| JIRA Ticket Created for Initialization | 2399316720 | `/onboarding-ticket` created the ADHOC ticket |
+| Receive Confirmation of Completed Instance and Baseline Setup | 2403540691 | Waiting on engineering (In Development → Closed: Done) |
+| Send Platform Access | 2403540694 | Post-prod: turnover email |
+| UI Release, Show Baseline, and Platform and Curator Training | 2403540692 | Baseline call |
+| Begin Subdomain Process Creation | 2403540696 | Subdomain |
+| Apply Curation Agent Post Initialization | 4422540014 | After onboarding |
+| (later stages) | | Monthly calls, QBR, reports, maintenance, renewal |

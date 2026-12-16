@@ -1,67 +1,44 @@
 # HubSpot setup for onboarding automation
 
-For whoever administers HubSpot. This turns the onboarding ticket that's already created on every closed-won deal into the tracker, the email trigger and the report source.
+Account **243812876**. Most of what we need already exists: a **Customer Success** ticket pipeline (one ticket per property, created on closed-won) and a **Jira integration** on tickets. This doc is the short list of changes to make it the tracker and the email trigger.
 
-## 1. Ticket pipeline: "Customer onboarding"
-Use the existing customer success pipeline if it's only used for onboarding; otherwise add these stages to a new one.
+## What's there today (Dec 16)
+- 161 tickets in the Customer Success pipeline. Active onboarding: NEW CLOSED WON 2, Pre Initialization Tasks 4, Followup Email 21, Receive Confirmation of Completed Instance and Baseline Setup 10, Send Platform Access 5, UI Release/Training 2, Begin Subdomain 4.
+- **JIRA Ticket Created for Initialization has 0 tickets**, and no ticket has a Jira issue attached, so the stage most tickets should be in is skipped and the Jira status sync isn't used.
+- No ticket property for customer type (new vs existing), tier, or subdomain.
+- "Pre Initialization Tasks" is marked as a *closed* stage, so tickets there count as closed in reports. It should probably be open.
+- Subdomain comes after platform access and training. The plan from the Dec 15 call moves subdomain creation into the engineering build, so it's ready at turnover.
 
-| # | Stage | Entered when | Set by |
-|---|---|---|---|
-| 1 | Closed: welcome sent | Ticket created from closed-won deal | Workflow A |
-| 2 | Handed to dev | Jira ADHOC ticket created | Skill (`/onboarding-ticket`) |
-| 3 | In development | Jira: In Development / In QA | Jira sync |
-| 4 | Final review | Jira: Final Review / Needs Fixing | Jira sync |
-| 5 | In production | Jira: Pending Push to Prod → Closed: Done | Jira sync |
-| 6 | Product turned over | Turnover date set | Skill (post-prod), after approval |
-| 7 | Subdomain live | Subdomain resolves | Scheduled check (later) / manual |
-| 8 | Done | Baseline call held or declined | Manual |
+## Changes
+### 1. Use the stages we have
+| When | Stage | Who moves it |
+|---|---|---|
+| Deal closes | NEW CLOSED WON | Already automatic |
+| ADHOC ticket created | JIRA Ticket Created for Initialization | `/onboarding-ticket` (after approval) |
+| Engineering building | Receive Confirmation of Completed Instance and Baseline Setup | Workflow on Jira status (below) or manual |
+| In production, turnover email | Send Platform Access | `/final-review KEY post-prod` (after approval) |
+| Baseline call | UI Release, Show Baseline, and Training | You |
 
-## 2. Ticket properties
-| Label | Internal name (suggested) | Type | Filled by |
-|---|---|---|---|
-| Customer type | `onboarding_customer_type` | Dropdown: New customer, Existing customer | Workflow A (company has an earlier closed-won deal → Existing) or manual |
-| Strategic / pilot | `onboarding_strategic` | Checkbox | Sales at close |
-| Jira ticket | `onboarding_jira_key` | Single-line text | Skill |
-| Planned subdomain(s) | `onboarding_subdomain` | Single-line text | Skill / engineering |
-| Dev handoff date | `onboarding_dev_handoff_date` | Date | Skill |
-| Production date | `onboarding_prod_date` | Date | Jira sync |
-| Product turnover date | `onboarding_turnover_date` | Date | Skill (triggers Workflow B) |
-| Subdomain live date | `onboarding_subdomain_live_date` | Date | Check / manual |
-| Kickoff call booked | `onboarding_kickoff_booked` | Date | Meetings workflow |
+### 2. Attach the ADHOC issue to each ticket
+Use the Jira card on the ticket (the installed integration). That fills `si_jira_issue_key` / `si_jira_issue_status`, so HubSpot always shows the engineering status. Then a workflow can react to it:
+- Jira issue status is any of In Development, In QA, Final Review, Needs Fixing, Pending Push to Prod → stage *Receive Confirmation…*
+- Jira issue status = Closed: Done → create task "Run post-prod / send platform access" for the ticket owner.
 
-Deal close date already exists on the associated deal.
+### 3. New ticket properties
+| Label | Type | Why |
+|---|---|---|
+| Customer type (New / Existing) | Dropdown | Picks the welcome email version |
+| Tier (1 / 2 / 3) | Dropdown | Kickoff call and monthly calls (stages already reference tiers); copy from the deal or company if it lives there |
+| Planned subdomain | Text | Goes in the turnover email |
+| Strategic / pilot | Checkbox | Chase a kickoff call proactively |
 
-## 3. Workflows
-**A. Welcome email** (ticket-based)
-- Enroll: ticket created in the onboarding pipeline.
-- Branch on Customer type → send *Welcome: new customer* or *Welcome: existing customer* (`templates/welcome-email-*.md`) to the deal's primary contact, from the ticket owner.
-- If Strategic / pilot is checked → create a task for the ticket owner: "Book kickoff call (strategic)".
-- Set stage 1.
+### 4. Workflows
+- **A. Welcome email:** ticket enters NEW CLOSED WON → branch on Customer type → send the matching welcome email (`templates/welcome-email-*.md`) to the deal's primary contact. Because there's one ticket per property, **send once per deal**: enroll on the deal (closed won) instead, or only the first ticket per company that day.
+- **B. Platform access email:** ticket enters Send Platform Access → send `templates/turnover-email.md` once per deal (same de-duplication).
+- **C. Overdue alerts** to the ticket owner: NEW CLOSED WON or Pre Initialization > 1 business day; Receive Confirmation… > 7 days; Send Platform Access > 1 day.
+- Check the account's Service Hub tier supports ticket-based workflows.
 
-**B. Product turnover email**
-- Enroll: Product turnover date is known.
-- Send *Product turnover* (`templates/turnover-email.md`), set stage 6.
-- Create a task 5 days later: "Check subdomain is live".
-
-**C. Meeting booked**
-- Enroll: a meeting is booked through the onboarding scheduling link with a contact associated to an open onboarding ticket → set Kickoff call booked to the meeting date.
-
-**D. Overdue alerts** (internal notification to ticket owner)
-- Stage 1 for more than 1 business day (no dev handoff yet).
-- Stage 4 for more than 2 business days.
-- Stage 5 and no turnover date after 1 business day.
-
-## 4. Jira → HubSpot
-First check whether the HubSpot–Jira integration (HubSpot App Marketplace) is available on the plan and can update ticket stages from Jira status. If not, a scheduled Claude task does it twice a day (morning and mid-afternoon) using the Jira ticket property to match.
-
-## 5. Dashboard: "Onboarding speed" (share with leadership)
-| Report | Type |
-|---|---|
-| Median days: deal close → product turnover, by month (baseline 4–5 weeks) | Line |
-| Average time in each stage, last 90 days | Bar (HubSpot "time in stage") |
-| Onboardings turned over this month | Number |
-| % meeting targets (≤ 1 day to dev, ≤ 10 business days to turnover) | Number / gauge |
-| Open onboardings by stage | Funnel / board |
-
-## 6. Connector
-The Claude HubSpot connector must point at this portal (claude.ai Settings → Connectors → HubSpot: disconnect and reconnect with the Bonafide HubSpot login). The command center's HubSpot section and the skills' HubSpot steps depend on it.
+### 5. Leadership dashboard
+- Median days: ticket created (deal close) → entered Send Platform Access, by month (baseline 4–5 weeks).
+- Time in each stage (HubSpot stage-calculated properties are already on for these stages).
+- Tickets reaching Send Platform Access this month.

@@ -10,7 +10,7 @@ Input (any of): a HubSpot onboarding ticket (link, ID or company name); a Google
 Read `config.md` and `CLAUDE.md` in the workspace root first. Work in `runs/onboard-<customer>-<date>/`. One line of progress per phase. One approval gate at the end.
 
 ## Phase 1: the request → `request.md`
-0. **HubSpot first.** If given a HubSpot ticket or company, read it with the HubSpot connector: the ticket, its deal (close date, line items or properties), company, and contacts. Record the deal close date (for `runs/timeline.csv`), properties, competitors or peers if listed, and any strategic/pilot flag. If the connector returns nothing for it (it may be attached to the wrong portal: see `ROADMAP.md` Blockers), say so and fall back to the Chat task.
+0. **HubSpot first.** Search the Customer Success pipeline (`config.md`) for the customer's tickets in **NEW CLOSED WON** or **Pre Initialization Tasks**: there is one ticket per property, subject `<Property> - <Customer>– Customer Success Onboarding`. Read each ticket and its associated deal and company with the HubSpot connector. Record the ticket IDs, the property names, the deal close date (for `runs/timeline.csv`), competitors or peers if listed, and Tier (1/2 means a kickoff call). If none are found, fall back to the Chat task.
 1. If given a Chat link, open it in Chrome (your own tab group, read-only: don't reply, react or type). Read the full task message; open the message or task details if the title is truncated. Record: the customer, every property named, the customer-facing sheet link, which rows are highlighted, any special asks (peers, extra sources such as PDFs, CMS, vanity sites, auto-verify, deadlines like "not needed until January").
 2. Decide **new customer vs additional properties**: does the customer already have rows in `hospitalityOnboarding` (column C)? A new customer also needs brand data (step 3.5).
 3. **Subdomain plan.** Existing customer: the new properties go on their existing subdomain (no permission needed). New customer: list the candidate sites in priority order (property website if they control its domain, then ownership, then management), and which one the customer has confirmed, if any. This goes into the ticket (see `ticket-template.md`).
@@ -60,7 +60,7 @@ Show in one message:
 2. The sheet rows to append (as a compact table: property, brand, market, peers count, official page), plus any fixes you made and any questions.
 3. Duplicates or conflicts found.
 4. The exact ticket: summary, priority, description.
-5. The actions: append N rows to `hospitalityOnboarding`; create the ADHOC Task; move it to **Scoping**.
+5. The actions: append N rows to `hospitalityOnboarding`; create the ADHOC Task; move it to **Scoping**; move the N HubSpot tickets to **JIRA Ticket Created for Initialization**.
 
 Ask: "Append these rows and create the ticket in Scoping?" Wait for an explicit yes. Apply any edits the user makes exactly.
 
@@ -69,5 +69,6 @@ Ask: "Append these rows and create the ticket in Scoping?" Wait for an explicit 
 ## Phase 6: act (only after yes)
 1. Append the rows with the Sheets connector (append after the last row; do not overwrite). Re-read the rows and confirm.
 2. Create the Jira issue in project ADHOC, type Task, with the summary, description and priority. Then transition it to **Scoping**. Re-read and confirm the key, status and priority.
-3. Append a line to `runs/timeline.csv` (create it with header `customer,ticket,close_date,dev_handoff,final_review,prod,turnover` if missing): customer, ticket key, close date (from HubSpot, or blank), and today as `dev_handoff`.
-4. Report the ticket key and link, and remind the user that due date and assignee are set at the ad hoc standup (Tue/Thu/Fri). If they want to be a watcher, the creator is added automatically.
+3. Move each property's HubSpot ticket to **JIRA Ticket Created for Initialization** (`hs_pipeline_stage` = `2399316720`) with `manage_crm_objects` (`confirmationStatus: CONFIRMED`; this is part of what the user approved at the gate, so list it there). Remind the user to attach the ADHOC issue on each ticket's Jira card so the integration syncs its status.
+4. Append a line to `runs/timeline.csv` (create it with header `customer,ticket,close_date,dev_handoff,final_review,prod,turnover` if missing): customer, ticket key, close date (from HubSpot, or blank), and today as `dev_handoff`.
+5. Report the ticket key and link, and remind the user that due date and assignee are set at the ad hoc standup (Tue/Thu/Fri). If they want to be a watcher, the creator is added automatically.

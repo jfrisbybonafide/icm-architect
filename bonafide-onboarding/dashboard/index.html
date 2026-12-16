@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Onboarding command center</title>
-<meta name="claude:search" content="A personal command center for hotel onboarding work. It shows an approval queue with one-click approve or send-back, the Jira onboarding pipeline by status, final reviews and post-production follow-ups due, turnaround times, recent HubSpot onboarding tickets and upcoming customer meetings. Laid out like a clean operations board in white and deep teal.">
+<meta name="claude:search" content="A personal command center for hotel onboarding work. It shows an approval queue with one-click approve or send-back, the Jira onboarding pipeline by status, final reviews and post-production follow-ups due, turnaround times, HubSpot onboarding tickets by pipeline stage and upcoming customer meetings. Laid out like a clean operations board in white and deep teal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -118,8 +118,8 @@ details{margin-top:8px}
  </section>
 
  <section id="hs">
-  <h2>HubSpot onboarding tickets</h2>
-  <p class="hint">Newest tickets. Each closed deal should reach a dev ticket within one business day.</p>
+  <h2>HubSpot onboarding (<span id="hs-n">–</span> properties active)</h2>
+  <p class="hint">Customer Success pipeline, one ticket per property, grouped by stage. Red counts have sat in the stage longer than its target. New closed won should reach a Jira ticket within one business day.</p>
   <ul class="list" id="hsl"><li><div class="meta">Loading…</div></li></ul>
  </section>
 </div></main>
@@ -200,11 +200,16 @@ function startCal(){
  },{refetchInterval:900000});
 }
 
+const HSP="1492255427",HSPORTAL="243812876";
+const HSST={"2399316718":["New closed won",1],"2399316721":["Pre-initialization",1],"4426494692":["Kickoff call (Tier 1/2)",2],"2403540697":["Follow-up email",2],"2399316720":["Jira ticket created",5],"2403540691":["Waiting: instance + baseline",7],"2403540694":["Send platform access",1],"2403540692":["UI release + training",5],"2403540696":["Begin subdomain",5]};
 function startHS(){
- mcp.watchTool(HS,"search_crm_objects",{objectType:"TICKET",limit:15,sorts:[{propertyName:"createdate",direction:"DESCENDING"}],properties:["subject","hs_pipeline_stage","createdate"],chatInsights:{userIntent:"List newest onboarding tickets on a personal dashboard",satisfaction:"NEUTRAL"}},ev=>{
+ mcp.watchTool(HS,"search_crm_objects",{objectType:"TICKET",limit:200,filterGroups:[{filters:[{propertyName:"hs_pipeline",operator:"EQ",value:HSP},{propertyName:"hs_pipeline_stage",operator:"IN",values:Object.keys(HSST)}]}],sorts:[{propertyName:"createdate",direction:"DESCENDING"}],properties:["subject","hs_pipeline_stage","createdate","hs_lastmodifieddate","si_jira_issue_key"],chatInsights:{userIntent:"List active onboarding tickets on a personal dashboard",satisfaction:"NEUTRAL"}},ev=>{
   if(ev.type==="error"){$("hsl").innerHTML='<li><div class="err">'+esc(why(ev.error))+'</div></li>';return}
   const r=(ev.result.payload&&ev.result.payload.results)||[];
-  $("hsl").innerHTML=r.length?r.map(t=>{const pr=t.properties||{};const d=pr.createdate?days(pr.createdate):null;return '<li><div>'+esc(pr.subject||("Ticket "+t.id))+'<div class="meta">'+(d!=null?'<span class="'+(d>1?"late":"")+'">'+d+' d old</span>':"")+'</div></div><div class="row">'+copyBtn("/onboarding-ticket "+(pr.subject||t.id))+'</div></li>'}).join(""):'<li><div class="empty">No tickets found. If the company HubSpot has onboarding tickets, this HubSpot connection is on a different portal: reconnect HubSpot in claude.ai Settings → Connectors with your Bonafide login.</div></li>';
+  if(!r.length){$("hsl").innerHTML='<li><div class="empty">No active onboarding tickets in the Customer Success pipeline. If you expected some, check that the HubSpot connector is on account '+HSPORTAL+'.</div></li>';return}
+  const groups={};r.forEach(t=>{const pr=t.properties||{};const st=pr.hs_pipeline_stage;const parts=String(pr.subject||"").replace(/\s*[–-]\s*Customer Success Onboarding\s*$/,"").split(/\s+[-—]\s+/);const prop=parts[0]||pr.subject||t.id;const cust=parts.slice(1).join(" - ")||"";const age=days(pr.hs_lastmodifieddate||pr.createdate);(groups[st]=groups[st]||[]).push({id:t.id,prop,cust,age,jira:pr.si_jira_issue_key})});
+  $("hsl").innerHTML=Object.keys(HSST).filter(k=>groups[k]).map(k=>{const [label,lim]=HSST[k];const g=groups[k];const custs=[...new Set(g.map(x=>x.cust).filter(Boolean))];const late=g.filter(x=>x.age>lim).length;return '<li><div><span class="tag">'+esc(label)+'</span> <b>'+g.length+'</b> <span class="meta">'+(late?'<span class="late">'+late+' past '+lim+' d in stage</span> · ':"")+esc(custs.join(", "))+'</span><div class="meta">'+g.slice(0,6).map(x=>'<a href="https://app-na2.hubspot.com/contacts/'+HSPORTAL+'/record/0-5/'+encodeURIComponent(x.id)+'">'+esc(short(x.prop))+'</a>').join(" · ")+(g.length>6?" …":"")+'</div></div>'+(k==="2399316718"||k==="2399316721"?'<div class="row">'+copyBtn("/onboarding-ticket "+(custs[0]||""))+'</div>':"")+'</li>'}).join("");
+  $("hs-n").textContent=r.length;
  },{refetchInterval:900000});
 }
 
