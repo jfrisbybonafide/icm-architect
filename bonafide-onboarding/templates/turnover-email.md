@@ -2,7 +2,7 @@
 
 **Sent:** when the properties are in production (HubSpot: Send Platform Access), once per deal, from the CS owner's inbox, **as a reply-all on the email 1 thread**, so the domain contact and added teammates are already on it.
 Goal: "done when a customer can access and understand the release without attending a call."
-The login line is a single button. The starting-score line follows the middle option in open question 10; change it once that's decided.
+The login line is a single button. Reviewing answers is framed as optional: that only holds if unreviewed curation answers are shared with AI or auto-accepted (open question 4). The starting-score line follows the middle option in open question 10; change it once that's decided.
 
 ---
 
@@ -15,21 +15,17 @@ Hi {{contact.firstname}},
 
 **[ Log in to Bonafide ]**
 
-[IF THE PLATFORM CAN GIVE US A ONE-TIME LOGIN LINK, IT GOES HERE. OTHERWISE: "Your login invite comes in a separate email from [PLATFORM SENDER]. If it isn't in your inbox in a few minutes, check spam."]
+[IF THE PLATFORM CAN GIVE US A ONE-TIME LOGIN LINK, IT GOES HERE. OTHERWISE: "Your login invite comes in a separate email from [PLATFORM SENDER]. If it isn't there in a few minutes, check spam."]
 
-**What we've set up.** When guests ask ChatGPT, Gemini or other AI assistants about a hotel, the assistant pieces its answer together from whatever it can find online, which is often incomplete or out of date. Over the past week we've built a verified profile for each of your properties: answers to the questions guests ask, taken from your official sources and filled out by our curation agent. We share that profile with AI on your behalf, so it has accurate information to work from. In Bonafide you can see every answer, where it came from, and how AI currently sees each property.
+We've built a verified profile for each of your properties, so AI assistants like ChatGPT have accurate information to work from. Each property also has a starting AI Alignment Score (200 to 850, like a credit score). Most start low, and that's expected: it's the "before" we'll measure progress against. Yours: [STARTING SCORES OR RANGE].
 
-**Your starting point.** To track progress, each property gets an AI Alignment Score from 200 to 850, a bit like a credit score. It measures how well AI assistants understand and represent the property, and how much of what they're given is information you've verified. Today's score is a "before" picture: most properties start low, because AI hasn't had verified information about them until now. Yours: [STARTING SCORES OR RANGE]. [What the score measures](SCORE-GUIDE-LINK)
+[This 3-minute video](VIDEO-LINK) walks through the platform and what the score means.
 
-The score rises as you do two things:
+**One thing for your domain contact** (copied here): connect your subdomain. It takes 15 minutes: [step-by-step guide](https://howto.bonafide.ai/setting-up-bonafide-hosted-content-cname). [IF THE RECORD EXPIRES: "Add the record within [WINDOW]; if you miss it, just generate a new one."]
 
-1. **Review your answers** ([REVIEW TIME] in total). Answers from your official sources are marked *System of record*. The rest are *Unverified* until you approve them, and only approved answers are shared with AI. Start with any question that has no answer yet. [AUTO-ACCEPT, IF APPROVED: "Anything you haven't reviewed by [DATE] will be accepted as is."] [How to review answers](CURATION-GUIDE-LINK)
+**Everything else is optional.** We keep your answers up to date for you. If you'd like to check or edit any, they're in the platform whenever you want, and [this guide](CURATION-GUIDE-LINK) shows how. [AUTO-ACCEPT LINE, ONLY IF Q4 IS DECIDED]
 
-2. **Connect your subdomain** (15 minutes, for your domain contact, copied here). In Bonafide, go to Orchestration, then Add subdomain, then Configure, and add the CNAME record it gives you with your domain provider. [Step-by-step guide](https://howto.bonafide.ai/setting-up-bonafide-hosted-content-cname) [IF THE RECORD EXPIRES: "Add it within [WINDOW]; if you miss it, just generate a new one."] Until it's connected, your content is live on your Bonafide-hosted page, so nothing waits on it.
-
-**In 30 days** we'll show you where you started, where you are now, and how AI is using your information. I'll send a time for that check-in; it's the one call worth having.
-
-Questions before then? Just reply, or [pick a time](BOOKING-LINK).
+In 30 days I'll send you a short progress update: where you started, where you are now, and how AI is using your information. Questions before then? Just reply, or [pick a time](BOOKING-LINK).
 
 {{owner.firstname}}
 
