@@ -39,7 +39,7 @@ Record each URL's status (OK, Redirect, Error, Timeout, Invalid) and the success
 Expected exceptions: hilton.com and hyatt.com pages block the crawler. Mark those as "blocked by brand, use ADHOC-256 approach", not as errors to fix.
 
 ## Phase 3: sheet rows → `rows.md`
-1. Build the rows from `request.md` (HubSpot data). If peers are missing, generate them with the team's peer prompt (ask the onboarding owner for it once and save it in `config.md`) and list them at the gate. Only for legacy requests that still link a customer-facing sheet: read it with the Sheets connector (not the browser) and find the requested properties' rows.
+1. Build the rows from `request.md` (HubSpot data). **A missing customer-sheet row or Chat task is not a blocker**: follow `sheet-rules.md` rule 10 and put what you generated at the gate. If peers are missing, generate them with the team's peer prompt (ask the onboarding owner for it once and save it in `config.md`) and list them at the gate. Only for legacy requests that still link a customer-facing sheet: read it with the Sheets connector (not the browser) and find the requested properties' rows.
 2. Validate them with `sheet-rules.md`. Fix what the rules say to fix (customer column, compSet self entry, columns that don't apply), and list anything you can't fix as a question for the user.
 3. Read `hospitalityOnboarding` (Sheets connector) and check the properties aren't already there. An existing row for the same customer and property is a **duplicate**: list it at the gate. Do not add a second row.
 4. Build the rows in `hospitalityOnboarding` column order (A–AO).
