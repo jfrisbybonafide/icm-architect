@@ -13,7 +13,7 @@ Hi {{contact.firstname}},
 
 Welcome to Bonafide. I'm {{owner.firstname}}, and I'll be your contact from here on.
 
-We've already started building {{company.name}}, using your agreement and your official website, so there's nothing you need to send us. Within 7 business days you'll get your login and your properties' first AI Alignment Scores.
+We've already started building {{company.name}}, using your agreement and your official website, so there's nothing you need to send us. Within 7 business days you'll get your login and a first look at how AI assistants like ChatGPT currently understand each of your properties, with a starting score we'll track from there.
 
 Two things would help us move faster. Both are just a reply to this email:
 

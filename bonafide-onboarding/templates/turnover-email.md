@@ -17,11 +17,13 @@ Hi {{contact.firstname}},
 
 [IF THE PLATFORM CAN GIVE US A ONE-TIME LOGIN LINK, IT GOES HERE. OTHERWISE: "Your login invite comes in a separate email from [PLATFORM SENDER]. If it isn't in your inbox in a few minutes, check spam."]
 
-**Your starting point.** Each property has an AI Alignment Score from 200 to 850, a bit like a credit score: [STARTING SCORES OR RANGE]. Most properties start low, because AI hasn't had verified information about them before. The score rises as you do the two things below, and at your 30-day check-in we'll show you how far it has moved. [What the score measures](SCORE-GUIDE-LINK)
+**What we've set up.** When guests ask ChatGPT, Gemini or other AI assistants about a hotel, the assistant pieces its answer together from whatever it can find online, which is often incomplete or out of date. Over the past week we've built a verified profile for each of your properties: answers to the questions guests ask, taken from your official sources and filled out by our curation agent. We share that profile with AI on your behalf, so it has accurate information to work from. In Bonafide you can see every answer, where it came from, and how AI currently sees each property.
 
-**Two things to do first**
+**Your starting point.** To track progress, each property gets an AI Alignment Score from 200 to 850, a bit like a credit score. It measures how well AI assistants understand and represent the property, and how much of what they're given is information you've verified. Today's score is a "before" picture: most properties start low, because AI hasn't had verified information about them until now. Yours: [STARTING SCORES OR RANGE]. [What the score measures](SCORE-GUIDE-LINK)
 
-1. **Review your answers** ([REVIEW TIME] in total). We've drafted answers to the questions guests ask AI about your properties. Answers from your official sources are marked *System of record*. The rest are *Unverified* until you approve them, and only approved answers are shared with AI. Start with any question that has no answer yet. [AUTO-ACCEPT, IF APPROVED: "Anything you haven't reviewed by [DATE] will be accepted as is."] [How to review answers](CURATION-GUIDE-LINK)
+The score rises as you do two things:
+
+1. **Review your answers** ([REVIEW TIME] in total). Answers from your official sources are marked *System of record*. The rest are *Unverified* until you approve them, and only approved answers are shared with AI. Start with any question that has no answer yet. [AUTO-ACCEPT, IF APPROVED: "Anything you haven't reviewed by [DATE] will be accepted as is."] [How to review answers](CURATION-GUIDE-LINK)
 
 2. **Connect your subdomain** (15 minutes, for your domain contact, copied here). In Bonafide, go to Orchestration, then Add subdomain, then Configure, and add the CNAME record it gives you with your domain provider. [Step-by-step guide](https://howto.bonafide.ai/setting-up-bonafide-hosted-content-cname) [IF THE RECORD EXPIRES: "Add it within [WINDOW]; if you miss it, just generate a new one."] Until it's connected, your content is live on your Bonafide-hosted page, so nothing waits on it.
 
