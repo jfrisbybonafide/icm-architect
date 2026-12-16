@@ -43,6 +43,8 @@ The engineering sheet (`hospitalityOnboarding`) is still how engineering receive
 ## Engineering build (next to automate)
 Same method as the final review: record an engineer onboarding one client end to end (screen + narration), turn it into a skill, run it in **shadow mode** next to the engineer on 2–3 real tickets, then let it run with one approval gate. Needs: engineering lead to own it, which tools/APIs the build touches (prefer APIs over clicking), a non-prod place to test, and its own credentials (Keychain, never in files). Then the whole chain is: close → `/onboarding-ticket` → build skill → `/final-review` → turnover email, with you approving at each gate until the runs are clean.
 
+**Update (Dec 16 walkthrough, `context/2026-12-16-engineering-onboarding-walkthrough.md`):** every pipeline step is triggered by hand from a terminal today, and a one-button UI is being built (target one to two weeks). So the build skill waits on that trigger. Until then, the useful work is (1) making the ticket say exactly what engineering needs to set (properties to load, stages to skip, measure date), (2) shadowing the next real onboarding (the engineering lead offered), and (3) adding the post-build checks to the final review (latest-month time series, curation answers Unverified, verified records unchanged).
+
 ## Phase 3: later, in parallel
 - Reduce the dev handoff to "review and submit" (already the shape of `/onboarding-ticket`'s single approval gate).
 - Customer-facing agent pointed at the help site and the Omni alignment dashboard. **Before building:** find out who (if anyone) is already working on it and when clients get the Omni dashboard in their own control panel.
