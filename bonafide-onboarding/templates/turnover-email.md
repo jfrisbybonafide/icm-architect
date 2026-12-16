@@ -1,51 +1,32 @@
-# Email 2: platform access, new customer (DRAFT v2)
+# Email 2: platform access, new customer (DRAFT v3)
 
-**Sent:** when the properties are in production (HubSpot: Send Platform Access), once per deal, to the signing contact. **Reply all on the thread from email 1**, so the domain contact and added teammates are already on it.
+**Sent:** when the properties are in production (HubSpot: Send Platform Access), once per deal, from the CS owner's inbox, **as a reply-all on the email 1 thread**, so the domain contact and added teammates are already on it.
 Goal: "done when a customer can access and understand the release without attending a call."
+The starting-score line follows the middle option in open question 10; change it once that's decided.
 
 ---
 
-**Subject:** {{company.name}}: your Bonafide platform is ready
+**Subject:** {{company.name}} is live in Bonafide
+**Preview text:** Your login, your starting point, and the two things to do first.
 
 Hi {{contact.firstname}},
 
-Your properties are now live in Bonafide. Here's everything you need. There's no call required, but we're happy to walk through any of it.
+{{company.name}} is live in Bonafide.
 
-**1. Log in**
-You'll get a separate email from [PLATFORM SENDER] with your login link, where you set your password. **If it isn't in your inbox within a few minutes, check spam or junk.** Once you're in, you can add teammates yourself: [ADD USERS GUIDE].
+**[ Log in to Bonafide ]** ← one button. [IF THE PLATFORM CAN GIVE US A ONE-TIME LOGIN LINK, IT GOES HERE. OTHERWISE: "Your login invite comes in a separate email from [PLATFORM SENDER]. If it isn't in your inbox in a few minutes, check spam."]
 
-**2. Your starting point**
-Your baseline report: [BASELINE REPORT LINK / attached]
+**Your starting point.** Each property has an AI Alignment Score from 200 to 850, a bit like a credit score: [STARTING SCORES OR RANGE]. Most properties start low, because AI hasn't had verified information about them before. The score rises as you do the two things below, and at your 30-day check-in we'll show you how far it has moved. [What the score measures](SCORE-GUIDE-LINK)
 
-Each property gets an **AI Alignment Score** from 200 to 850, a bit like a credit score. It reflects how well AI assistants can find, understand and accurately represent your property, and how much of what they're given is information you've verified. Most properties start lower, because AI hasn't had verified information about them before. The score rises as you review answers and connect your subdomain.
-What the score means, in more detail: [SCORE GUIDE LINK]
+**Two things to do first**
 
-**3. Connect your subdomain (about 15 minutes)**
-*For your domain contact, who's copied here:*
-1. In Bonafide, go to **Orchestration → Add subdomain → Configure**.
-2. You'll get one DNS record (a CNAME). Add it with your domain provider.
-3. It's usually active within minutes.
+1. **Review your answers** ([REVIEW TIME] in total). We've drafted answers to the questions guests ask AI about your properties. Answers from your official sources are marked *System of record*. The rest are *Unverified* until you approve them, and only approved answers are shared with AI. Start with any question that has no answer yet. [AUTO-ACCEPT, IF APPROVED: "Anything you haven't reviewed by [DATE] will be accepted as is."] [How to review answers](CURATION-GUIDE-LINK)
 
-Step by step: https://howto.bonafide.ai/setting-up-bonafide-hosted-content-cname
-[IF THE RECORD EXPIRES: "Please add it within [WINDOW]; if you miss it, just generate a new one."]
-Rather do it together? Book 15 minutes: [BOOKING LINK]
+2. **Connect your subdomain** (15 minutes, for your domain contact, copied here). In Bonafide, go to Orchestration, then Add subdomain, then Configure, and add the CNAME record it gives you with your domain provider. [Step-by-step guide](https://howto.bonafide.ai/setting-up-bonafide-hosted-content-cname) [IF THE RECORD EXPIRES: "Add it within [WINDOW]; if you miss it, just generate a new one."] Until it's connected, your content is live on your Bonafide-hosted page, so nothing waits on it.
 
-**4. Review your answers**
-We've drafted answers to the questions travellers ask AI about your properties:
-- Answers taken from your official sources are marked **System of record**.
-- The rest were drafted by our curation agent and are marked **Unverified** until you approve them.
+**In 30 days** we'll show you where you started, where you are now, and how AI is using your information. I'll send a time for that check-in; it's the one call worth having.
 
-Only verified and system-of-record answers are shared with AI, so the sooner you review, the sooner they count.
-- Start with any questions that have no answer yet.
-- We suggest setting aside about [REVIEW TIME] across your properties.
-- [AUTO-ACCEPT, IF APPROVED: "Anything you haven't reviewed by [DATE] will be accepted as is."]
-
-How to review: [CURATION GUIDE LINK]
-
-**What happens next**
-AI models take a few weeks to pick up new information. We'll send your first progress update in about [2–4] weeks, and we're happy to talk it through then too.
-
-Questions about anything here? Reply to this email or pick a time: [BOOKING LINK].
+Questions before then? Just reply, or [pick a time](BOOKING-LINK).
 
 {{owner.firstname}}
-Bonafide Customer Success
+
+*Signature as in `FORMATTING.md`.*

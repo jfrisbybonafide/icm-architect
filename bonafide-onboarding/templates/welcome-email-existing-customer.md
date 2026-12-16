@@ -1,23 +1,25 @@
-# Email 1: welcome, existing customer adding properties (DRAFT v2)
+# Email 1: welcome, existing customer adding properties (DRAFT v3)
 
-**Sent:** automatically when the deal for added properties closes, once per deal. Shorter: they already have a login and a subdomain.
+**Sent:** automatically when the deal for added properties closes, once per deal, from the CS owner's inbox. Shorter: they already have a login and a subdomain.
 
 ---
 
-**Subject:** {{company.name}}: we've started adding your new properties
+**Subject:** Your new properties are underway
+**Preview text:** They'll be live alongside your others within 7 business days.
 
 Hi {{contact.firstname}},
 
-Thank you for adding more properties to Bonafide. **We've already started setting them up**, and there's nothing you need to send us.
+Thank you for adding [PROPERTY LIST] to Bonafide. We've already started setting them up, and there's nothing you need to send us.
 
-**What happens next**
-1. **Within 7 business days** the new properties will be live in your Bonafide dashboard, alongside your existing ones. We'll email you as soon as they are, with their starting AI Alignment Scores.
-2. **Your subdomain:** they'll be added to your existing Bonafide subdomain automatically. No action needed.
-   *If one of the new properties has its own website you'd like it on as well, reply and CC whoever manages that domain, and we'll send them the setup step.*
-3. **New teammates?** Reply and CC anyone who should have access, and we'll add them.
+Within 7 business days they'll be live in your dashboard next to your other properties, on your existing Bonafide subdomain. I'll email you as soon as they are, with their starting scores.
 
-**Questions?** Pick a time here: [BOOKING LINK], or just reply.
+Two optional things, both just a reply to this email:
 
-Thanks,
+- If any new property has its own website you'd like it on as well, **CC whoever manages that domain** and we'll send them the setup step.
+- **CC anyone new who should have access**, and we'll add them.
+
+Any questions, just reply or [pick a time](BOOKING-LINK).
+
 {{owner.firstname}}
-Bonafide Customer Success
+
+*Signature as in `FORMATTING.md`.*

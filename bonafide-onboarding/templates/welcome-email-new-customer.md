@@ -1,36 +1,32 @@
-# Email 1: welcome, new customer (DRAFT v2)
+# Email 1: welcome, new customer (DRAFT v3)
 
-**Sent:** automatically when the deal closes (HubSpot NEW CLOSED WON), **once per deal**, to the signing contact, from the CS owner.
+**Sent:** automatically when the deal closes (HubSpot NEW CLOSED WON), **once per deal**, to the signing contact, **from the CS owner's own inbox** (1:1 email, not a marketing email). See `FORMATTING.md`.
 **Replaces:** the "Welcome and kickoff email" doc (which promised 3–4 weeks and asked for a kickoff call and the onboarding sheet).
 `{{ }}` = HubSpot tokens. `[ ]` = link or decision still needed (see open questions).
 
 ---
 
-**Subject:** Welcome to Bonafide: we've already started on {{company.name}}
+**Subject:** {{company.name}} is underway at Bonafide
+**Preview text:** Nothing to send us. Your login and first scores arrive within 7 business days.
 
 Hi {{contact.firstname}},
 
-Welcome to Bonafide, and thank you for choosing us for {{company.name}}.
+Welcome to Bonafide. I'm {{owner.firstname}}, and I'll be your contact from here on.
 
-**We've already started.** Your properties are being set up now from the information in your agreement and your official websites, and our curation agent fills in the gaps. There's nothing you need to send us for this to go ahead.
+We've already started building {{company.name}}, using your agreement and your official website, so there's nothing you need to send us. Within 7 business days you'll get your login and your properties' first AI Alignment Scores.
 
-**What happens next**
-1. **This week:** we build your properties in Bonafide.
-2. **Within 7 business days:** you'll get an email with your login, your first AI Alignment Scores, and a short guide to what they mean.
-3. **Then:** your web contact connects your subdomain (about 15 minutes), and you review the answers we've drafted for your properties.
+Two things would help us move faster. Both are just a reply to this email:
 
-**Two quick things that help us move faster.** Just reply to this email:
+1. **CC whoever manages your website's domain**, whether that's your IT team, web agency or hosting provider. When your platform is ready, they'll have one 15-minute setup step.
+2. **CC anyone else who should have access**, and we'll set them up alongside you.
 
-- **Who manages your website's domain?** Reply and CC them, whether that's your IT team, web agency or hosting vendor. When your platform is ready we'll send them one short setup step. Where it goes, in order of preference: your property's own website, then your ownership group's site, then your management company's site. Until it's connected, your content is live on a Bonafide-hosted page, so nothing waits on it.
-- **Who else should have access?** Reply and CC them, and we'll add them. You'll have access automatically.
+If you'd like the overview first, it's all on one page: [Getting started with Bonafide](GETTING-STARTED-LINK). It has a 5-minute video, step-by-step guides and answers to common questions.
 
-**Want the overview?**
-- 5-minute video: [VIDEO LINK]
-- Step-by-step guides: https://howto.bonafide.ai
-- FAQ: [FAQ LINK]
+I'm happy to talk anything through: [pick a time that suits you](BOOKING-LINK). No call is needed to get started.
 
-**Questions?** We're happy to talk anything through. Pick a time here: [BOOKING LINK]. No call is needed to get started.
-
-Welcome aboard,
 {{owner.firstname}}
-Bonafide Customer Success
+
+*Signature (see `FORMATTING.md`):*
+{{owner.firstname}} {{owner.lastname}}
+Customer Success, Bonafide
+[Book time with me](BOOKING-LINK) · [howto.bonafide.ai](https://howto.bonafide.ai)
