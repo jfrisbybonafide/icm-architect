@@ -1,131 +1,91 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Onboarding email drafts</title>
-<meta name="claude:search" content="Draft customer onboarding emails for review: a welcome email sent when a deal closes and a platform access email sent when the product is ready, each in a new-customer and an existing-customer version, plus the decisions still needed before they are automated. Set as email previews on white with a deep teal band.">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e4ebeb);--mut:light-dark(#5b6168,#9aa7a8);--rule:light-dark(#dfe3e6,#26343a);--teal:light-dark(#0b5d63,#4fb3b9);--band:light-dark(#0b5d63,#0a3a3e);--paper:light-dark(#f5f8f8,#132024);--mk:light-dark(#fff1b8,#4a3f10)}
+<meta name="claude:search" content="Draft customer onboarding emails (v3) shown as inbox previews: a welcome email when a deal closes and a platform access email when the product is ready, in new and existing customer versions, with a formatting and sending guide and the decisions still open. White page, deep teal band.">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet"><style>:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e4ebeb);--mut:light-dark(#5b6168,#9aa7a8);--rule:light-dark(#dfe3e6,#26343a);--teal:light-dark(#0b5d63,#4fb3b9);--band:light-dark(#0b5d63,#0a3a3e);--paper:light-dark(#f5f8f8,#132024);--mk:light-dark(#fff1b8,#4a3f10);--link:light-dark(#1a56c4,#8ab4ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width:900px;margin:0 auto}
 header{background:var(--band);color:#fff}h1{font:700 clamp(32px,4.5vw,46px)/1.05 "Libre Caslon Text",Georgia,serif;margin:0 0 10px}
-header p{color:#d4e8e9;margin:6px 0;max-width:68ch}nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}nav a{color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px}
-h2{font:700 26px/1.2 "Libre Caslon Text",Georgia,serif;margin:44px 0 8px}
+header p{color:#d4e8e9;margin:6px 0;max-width:68ch}nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px}nav a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+h2{font:700 26px/1.2 "Libre Caslon Text",Georgia,serif;margin:56px 0 12px;color:var(--teal)}h3{margin:28px 0 6px;font-size:18px}
 .note{color:var(--mut);font-size:14px}.note p{margin:4px 0}
-.mail{background:var(--paper);border-radius:12px;padding:clamp(16px,3vw,32px);margin-top:12px;border-top:5px solid var(--teal)}
-.subj{font-weight:600;font-size:17px;padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid var(--rule)}.subj span{display:block;font-size:13px;color:var(--mut);font-weight:400}
-.mail p{margin:0 0 14px;max-width:70ch}.mail li{margin:4px 0}a{color:var(--teal);overflow-wrap:anywhere}
-mark{background:var(--mk);color:inherit;padding:0 3px;border-radius:3px}code{font-size:14px;color:var(--teal)}
-.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:14px;width:100%}td{border-top:1px solid var(--rule);padding:8px 10px 8px 0;vertical-align:top}tr:first-child td{font-weight:600}
-footer{color:var(--mut);font-size:14px}
-</style></head><body>
+.mail{border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-top:14px;box-shadow:0 1px 3px #0001}
+.hdr{background:var(--paper);padding:12px 18px;font-size:14px;border-bottom:1px solid var(--rule)}.hdr div{display:flex;gap:10px;padding:2px 0}.hdr span:first-child{color:var(--mut);width:110px;flex:none}
+.pv{color:var(--mut)}
+.body{padding:20px 24px;font:15px/1.6 Arial,Helvetica,sans-serif;max-width:640px}.body p{margin:0 0 14px}.body li{margin-bottom:8px}
+.lk{color:var(--link);text-decoration:underline;cursor:default}
+.btn{display:inline-block;background:var(--teal);color:#fff;padding:9px 18px;border-radius:6px;font-weight:700}
+mark{background:var(--mk);color:inherit;padding:0 3px;border-radius:3px}
+.tok{font-family:ui-monospace,monospace;font-size:.88em;color:var(--teal)}code{font-size:.9em}
+.sig{margin-top:18px;padding-top:12px;border-top:1px solid var(--rule);color:var(--mut);font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--rule);padding:8px 6px;text-align:left;vertical-align:top}
+.guide{font-size:15px}.guide li{margin-bottom:4px}</style></head><body>
 <header class="band"><div class="wrap"><h1>Onboarding email drafts</h1>
-<p>Two emails: a welcome on deal close and platform access when the product is ready, about 7 business days later. Each comes in a new-customer and an existing-customer version.</p>
-<p>No kickoff call; an optional questions call instead. <mark style="color:#14161a;background:#fff1b8">[Highlighted]</mark> items are links or decisions still needed.</p>
-<nav><a href="#e1n">Welcome · new customer</a><a href="#e1e">Welcome · existing customer</a><a href="#e2n">Platform access · new customer</a><a href="#e2e">New properties live · existing customer</a><a href="#open">Open questions</a></nav></div></header>
-<main class="band"><div class="wrap"><section id="e1n"><h2>Email 1 · Welcome · new customer</h2><div class="note"><p><b>Sent:</b> automatically when the deal closes (HubSpot NEW CLOSED WON), <b>once per deal</b>, to the signing contact, from the CS owner.</p>
-<p><b>Replaces:</b> the &quot;Welcome and kickoff email&quot; doc (which promised 3–4 weeks and asked for a kickoff call and the onboarding sheet).</p>
-<p><code>{{ }}</code> = HubSpot tokens. [ ] = link or decision still needed (see open questions).</p></div><div class="mail"><div class="subj"><span>Subject</span> Welcome to Bonafide: we&#x27;ve already started on <code>{{company.name}}</code></div><p>Hi <code>{{contact.firstname}}</code>,</p>
-<p>Welcome to Bonafide, and thank you for choosing us for <code>{{company.name}}</code>.</p>
-<p><b>We&#x27;ve already started.</b> Your properties are being set up now from the information in your agreement and your official websites, and our curation agent fills in the gaps. There&#x27;s nothing you need to send us for this to go ahead.</p>
-<p><b>What happens next</b></p>
+<p>Two emails in one thread: a welcome when the deal closes, and platform access when the product is ready, within 7 business days. Each has a new-customer and an existing-customer version.</p>
+<p>Shown the way they'd look in an inbox. Blue text is a link (hover to see where it goes). <mark style="color:#14161a;background:#fff1b8">[Highlighted]</mark> items are links or decisions still needed.</p>
+<nav><a href="#e1n">Welcome · new</a><a href="#e1e">Welcome · existing</a><a href="#e2n">Platform access · new</a><a href="#e2e">Live · existing</a><a href="#fmt">Formatting and sending</a><a href="#open">Open questions</a></nav></div></header>
+<main class="band"><div class="wrap"><section id="e1n"><h2>Email 1 · Welcome · new customer</h2><div class="note"><p><b>Sent:</b> automatically when the deal closes (HubSpot NEW CLOSED WON), <b>once per deal</b>, to the signing contact, <b>from the CS owner's own inbox</b> (1:1 email, not a marketing email). See <code>FORMATTING.md</code>.<br><b>Replaces:</b> the "Welcome and kickoff email" doc (which promised 3–4 weeks and asked for a kickoff call and the onboarding sheet).<br><code>{{ }}</code> = HubSpot tokens. <code>[ ]</code> = link or decision still needed (see open questions).</p></div>
+<div class="mail"><div class="hdr"><div><span>From</span><span class="tok">{{owner.firstname}}</span> at Bonafide</div>
+<div><span>Subject</span><b><span class="tok">{{company.name}}</span> is underway at Bonafide</b></div><div class="pv"><span>Inbox preview</span>Nothing to send us. Your login and first scores arrive within 7 business days.</div></div>
+<div class="body"><p>Hi <span class="tok">{{contact.firstname}}</span>,</p>
+<p>Welcome to Bonafide. I'm <span class="tok">{{owner.firstname}}</span>, and I'll be your contact from here on.</p>
+<p>We've already started building <span class="tok">{{company.name}}</span>, using your agreement and your official website, so there's nothing you need to send us. Within 7 business days you'll get your login and your properties' first AI Alignment Scores.</p>
+<p>Two things would help us move faster. Both are just a reply to this email:</p>
 <ol>
-<li><b>This week:</b> we build your properties in Bonafide.</li>
-<li><b>Within 7 business days:</b> you&#x27;ll get an email with your login, your first AI Alignment Scores, and a short guide to what they mean.</li>
-<li><b>Then:</b> your web contact connects your subdomain (about 15 minutes), and you review the answers we&#x27;ve drafted for your properties.</li>
+<li><b>CC whoever manages your website's domain</b>, whether that's your IT team, web agency or hosting provider. When your platform is ready, they'll have one 15-minute setup step.</li>
+<li><b>CC anyone else who should have access</b>, and we'll set them up alongside you.</li>
 </ol>
-<p><b>Two quick things that help us move faster.</b> Just reply to this email:</p>
+<p>If you'd like the overview first, it's all on one page: <a class="lk" title="GETTING-STARTED-LINK">Getting started with Bonafide</a>. It has a 5-minute video, step-by-step guides and answers to common questions.</p>
+<p>I'm happy to talk anything through: <a class="lk" title="BOOKING-LINK">pick a time that suits you</a>. No call is needed to get started.</p>
+<p><span class="tok">{{owner.firstname}}</span></p><div class="sig"><span class="tok">{{owner.firstname}}</span> <span class="tok">{{owner.lastname}}</span><br>Customer Success, Bonafide<br><a class="lk" title="BOOKING-LINK">Book time with me</a> · <a class="lk" title="https://howto.bonafide.ai">howto.bonafide.ai</a></div></div></div></section><section id="e1e"><h2>Email 1 · Welcome · existing customer</h2><div class="note"><p><b>Sent:</b> automatically when the deal for added properties closes, once per deal, from the CS owner's inbox. Shorter: they already have a login and a subdomain.</p></div>
+<div class="mail"><div class="hdr"><div><span>From</span><span class="tok">{{owner.firstname}}</span> at Bonafide</div>
+<div><span>Subject</span><b>Your new properties are underway</b></div><div class="pv"><span>Inbox preview</span>They'll be live alongside your others within 7 business days.</div></div>
+<div class="body"><p>Hi <span class="tok">{{contact.firstname}}</span>,</p>
+<p>Thank you for adding <mark>[PROPERTY LIST]</mark> to Bonafide. We've already started setting them up, and there's nothing you need to send us.</p>
+<p>Within 7 business days they'll be live in your dashboard next to your other properties, on your existing Bonafide subdomain. I'll email you as soon as they are, with their starting scores.</p>
+<p>Two optional things, both just a reply to this email:</p>
 <ul>
-<li><b>Who manages your website&#x27;s domain?</b> Reply all and copy them, whether that&#x27;s your IT team, web agency or hosting vendor. When your platform is ready we&#x27;ll send them one short setup step. Where it goes, in order of preference: your property&#x27;s own website, then your ownership group&#x27;s site, then your management company&#x27;s site. Until it&#x27;s connected, your content is live on a Bonafide-hosted page, so nothing waits on it.</li>
-<li><b>Who else should have access?</b> Copy them on your reply and we&#x27;ll add them. You&#x27;ll have access automatically.</li>
+<li>If any new property has its own website you'd like it on as well, <b>CC whoever manages that domain</b> and we'll send them the setup step.</li>
+<li><b>CC anyone new who should have access</b>, and we'll add them.</li>
 </ul>
-<p><b>Want the overview?</b></p>
-<ul>
-<li>5-minute video: <mark>[VIDEO LINK]</mark></li>
-<li>Step-by-step guides: <a href="https://howto.bonafide.ai">https://howto.bonafide.ai</a></li>
-<li>FAQ: <mark>[FAQ LINK]</mark></li>
-</ul>
-<p><b>Questions?</b> We&#x27;re happy to talk anything through. Pick a time here: <mark>[BOOKING LINK]</mark>. No call is needed to get started.</p>
-<p>Welcome aboard,</p>
-<p><code>{{owner.firstname}}</code></p>
-<p>Bonafide Customer Success</p></div></section><section id="e1e"><h2>Email 1 · Welcome · existing customer</h2><div class="note"><p><b>Sent:</b> automatically when the deal for added properties closes, once per deal. Shorter: they already have a login and a subdomain.</p></div><div class="mail"><div class="subj"><span>Subject</span> <code>{{company.name}}</code>: we&#x27;ve started adding your new properties</div><p>Hi <code>{{contact.firstname}}</code>,</p>
-<p>Thank you for adding more properties to Bonafide. <b>We&#x27;ve already started setting them up</b>, and there&#x27;s nothing you need to send us.</p>
-<p><b>What happens next</b></p>
+<p>Any questions, just reply or <a class="lk" title="BOOKING-LINK">pick a time</a>.</p>
+<p><span class="tok">{{owner.firstname}}</span></p><div class="sig"><span class="tok">{{owner.firstname}} {{owner.lastname}}</span><br>Customer Success, Bonafide<br><a class="lk">Book time with me</a> · <a class="lk">howto.bonafide.ai</a></div></div></div></section><section id="e2n"><h2>Email 2 · Platform access · new customer</h2><div class="note"><p><b>Sent:</b> when the properties are in production (HubSpot: Send Platform Access), once per deal, from the CS owner's inbox, <b>as a reply-all on the email 1 thread</b>, so the domain contact and added teammates are already on it.<br>Goal: "done when a customer can access and understand the release without attending a call."<br>The login line is a single button. The starting-score line follows the middle option in open question 10; change it once that's decided.</p></div>
+<div class="mail"><div class="hdr"><div><span>From</span><span class="tok">{{owner.firstname}}</span> at Bonafide</div>
+<div><span>Subject</span><b><span class="tok">{{company.name}}</span> is live in Bonafide</b></div><div class="pv"><span>Inbox preview</span>Your login, your starting point, and the two things to do first.</div></div>
+<div class="body"><p>Hi <span class="tok">{{contact.firstname}}</span>,</p>
+<p><span class="tok">{{company.name}}</span> is live in Bonafide.</p>
+<p><span class="btn">Log in to Bonafide</span></p>
+<p><mark>[IF THE PLATFORM CAN GIVE US A ONE-TIME LOGIN LINK, IT GOES HERE. OTHERWISE: "Your login invite comes in a separate email from [PLATFORM SENDER]. If it isn't in your inbox in a few minutes, check spam."]</mark></p>
+<p><b>Your starting point.</b> Each property has an AI Alignment Score from 200 to 850, a bit like a credit score: <mark>[STARTING SCORES OR RANGE]</mark>. Most properties start low, because AI hasn't had verified information about them before. The score rises as you do the two things below, and at your 30-day check-in we'll show you how far it has moved. <a class="lk" title="SCORE-GUIDE-LINK">What the score measures</a></p>
+<p><b>Two things to do first</b></p>
 <ol>
-<li><b>Within 7 business days</b> the new properties will be live in your Bonafide dashboard, alongside your existing ones. We&#x27;ll email you as soon as they are, with their starting AI Alignment Scores.</li>
-<li><b>Your subdomain:</b> they&#x27;ll be added to your existing Bonafide subdomain automatically. No action needed.<br><i>If one of the new properties has its own website you&#x27;d like it on as well, reply all and copy whoever manages that domain, and we&#x27;ll send them the setup step.</i></li>
-<li><b>New teammates?</b> Copy anyone who should have access on your reply and we&#x27;ll add them.</li>
+<li><b>Review your answers</b> (<mark>[REVIEW TIME]</mark> in total). We've drafted answers to the questions guests ask AI about your properties. Answers from your official sources are marked <i>System of record</i>. The rest are <i>Unverified</i> until you approve them, and only approved answers are shared with AI. Start with any question that has no answer yet. <mark>[AUTO-ACCEPT, IF APPROVED: "Anything you haven't reviewed by [DATE] will be accepted as is."]</mark> <a class="lk" title="CURATION-GUIDE-LINK">How to review answers</a></li>
+<li><b>Connect your subdomain</b> (15 minutes, for your domain contact, copied here). In Bonafide, go to Orchestration, then Add subdomain, then Configure, and add the CNAME record it gives you with your domain provider. <a class="lk" title="https://howto.bonafide.ai/setting-up-bonafide-hosted-content-cname">Step-by-step guide</a> <mark>[IF THE RECORD EXPIRES: "Add it within [WINDOW]; if you miss it, just generate a new one."]</mark> Until it's connected, your content is live on your Bonafide-hosted page, so nothing waits on it.</li>
 </ol>
-<p><b>Questions?</b> Pick a time here: <mark>[BOOKING LINK]</mark>, or just reply.</p>
-<p>Thanks,</p>
-<p><code>{{owner.firstname}}</code></p>
-<p>Bonafide Customer Success</p></div></section><section id="e2n"><h2>Email 2 · Platform access · new customer</h2><div class="note"><p><b>Sent:</b> when the properties are in production (HubSpot: Send Platform Access), once per deal, to the signing contact. <b>Reply-all to the thread from email 1</b>, so the domain contact and added teammates are already on it.</p>
-<p>Goal: &quot;done when a customer can access and understand the release without attending a call.&quot;</p></div><div class="mail"><div class="subj"><span>Subject</span> <code>{{company.name}}</code>: your Bonafide platform is ready</div><p>Hi <code>{{contact.firstname}}</code>,</p>
-<p>Your properties are now live in Bonafide. Here&#x27;s everything you need. There&#x27;s no call required, but we&#x27;re happy to walk through any of it.</p>
-<p><b>1. Log in</b></p>
-<p>You&#x27;ll get a separate email from <mark>[PLATFORM SENDER]</mark> with your login link, where you set your password. <b>If it isn&#x27;t in your inbox within a few minutes, check spam or junk.</b> Once you&#x27;re in, you can add teammates yourself: <mark>[ADD USERS GUIDE]</mark>.</p>
-<p><b>2. Your starting point</b></p>
-<p>Your baseline report: <mark>[BASELINE REPORT LINK / attached]</mark></p>
-<p>Each property gets an <b>AI Alignment Score</b> from 200 to 850, a bit like a credit score. It reflects how well AI assistants can find, understand and accurately represent your property, and how much of what they&#x27;re given is information you&#x27;ve verified. Most properties start lower, because AI hasn&#x27;t had verified information about them before. The score rises as you review answers and connect your subdomain.</p>
-<p>What the score means, in more detail: <mark>[SCORE GUIDE LINK]</mark></p>
-<p><b>3. Connect your subdomain (about 15 minutes)</b></p>
-<p><i>For your domain contact, who&#x27;s copied here:</i></p>
-<ol>
-<li>In Bonafide, go to <b>Orchestration → Add subdomain → Configure</b>.</li>
-<li>You&#x27;ll get one DNS record (a CNAME). Add it with your domain provider.</li>
-<li>It&#x27;s usually active within minutes.</li>
-</ol>
-<p>Step by step: <a href="https://howto.bonafide.ai/setting-up-bonafide-hosted-content-cname">https://howto.bonafide.ai/setting-up-bonafide-hosted-content-cname</a></p>
-<p><mark>[IF THE RECORD EXPIRES: &quot;Please add it within [WINDOW]</mark>; if you miss it, just generate a new one.&quot;]</p>
-<p>Rather do it together? Book 15 minutes: <mark>[BOOKING LINK]</mark></p>
-<p><b>4. Review your answers</b></p>
-<p>We&#x27;ve drafted answers to the questions travellers ask AI about your properties:</p>
-<ul>
-<li>Answers taken from your official sources are marked <b>System of record</b>.</li>
-<li>The rest were drafted by our curation agent and are marked <b>Unverified</b> until you approve them.</li>
-</ul>
-<p>Only verified and system-of-record answers are shared with AI, so the sooner you review, the sooner they count.</p>
-<ul>
-<li>Start with any questions that have no answer yet.</li>
-<li>We suggest setting aside about <mark>[REVIEW TIME]</mark> across your properties.</li>
-<li><mark>[AUTO-ACCEPT, IF APPROVED: &quot;Anything you haven&#x27;t reviewed by [DATE]</mark> will be accepted as is.&quot;]</li>
-</ul>
-<p>How to review: <mark>[CURATION GUIDE LINK]</mark></p>
-<p><b>What happens next</b></p>
-<p>AI models take a few weeks to pick up new information. We&#x27;ll send your first progress update in about <mark>[2–4]</mark> weeks, and we&#x27;re happy to talk it through then too.</p>
-<p>Questions about anything here? Reply to this email or pick a time: <mark>[BOOKING LINK]</mark>.</p>
-<p><code>{{owner.firstname}}</code></p>
-<p>Bonafide Customer Success</p></div></section><section id="e2e"><h2>Email 2 · New properties live · existing customer</h2><div class="note"><p><b>Sent:</b> when the added properties are in production, once per deal, as a reply to email 1.</p></div><div class="mail"><div class="subj"><span>Subject</span> <code>{{company.name}}</code>: your new properties are live in Bonafide</div><p>Hi <code>{{contact.firstname}}</code>,</p>
-<p><mark>[PROPERTY LIST]</mark> are now live in your Bonafide dashboard.</p>
-<ul>
-<li><b>Starting scores:</b> each new property has its AI Alignment Score in the dashboard. <mark>[BASELINE REPORT LINK]</mark></li>
-<li><b>Subdomain:</b> they&#x27;re already on your existing Bonafide subdomain. Nothing to do.</li>
-<li><b>Review their answers:</b> the new properties have drafted answers marked <b>Unverified</b>, waiting for your review. Start with any questions that have no answer yet. <mark>[AUTO-ACCEPT LINE, IF APPROVED]</mark></li>
-<li><b>New teammates:</b> add them from your account settings (<mark>[ADD USERS GUIDE]</mark>), or reply and we&#x27;ll do it.</li>
-</ul>
-<p>Questions? Reply here or pick a time: <mark>[BOOKING LINK]</mark>.</p>
-<p><code>{{owner.firstname}}</code></p>
-<p>Bonafide Customer Success</p></div></section>
-<section id="open"><h2>Decisions needed before automating</h2><p>Found in the Dec 11–15 meeting notes and working docs; these change what the emails can say.</p>
-<div class="scroll"><table><tr><td>#</td><td>Question</td><td>Where the sources disagree</td><td>Affects</td></tr>
-<tr><td>1</td><td>Turnaround promise</td><td>&quot;72 hours&quot; (CEO, engineering) vs &quot;about a week&quot; (working session) vs &quot;7 business days / 1.5 weeks&quot; (manager). Drafts say <b>7 business days</b>.</td><td>Both</td></tr>
-<tr><td>2</td><td>Can the DNS step start before the build is done?</td><td>CEO: yes, with a &quot;coming soon&quot; page. Engineering: no, the CNAME only exists after onboarding.</td><td>If yes, email 1 can carry the setup step</td></tr>
-<tr><td>3</td><td>DNS record validity window</td><td>6 hours vs 72 hours vs about 1 hour in different notes; the help guide describes two codes, engineering describes one CNAME</td><td>Email 2, step 3</td></tr>
-<tr><td>4</td><td>Auto-accept unreviewed answers</td><td>7 business days proposed, not final; old messaging said 30 days</td><td>Email 2, step 4</td></tr>
-<tr><td>5</td><td>What the score measures (wording)</td><td>Product hasn&#x27;t confirmed; plan says don&#x27;t call it a citation rate</td><td>Email 2, step 2</td></tr>
-<tr><td>6</td><td>Login</td><td>Separate platform invite (often lands in spam) vs credentials in our email</td><td>Email 2, step 1</td></tr>
-<tr><td>7</td><td>Who signs and owns replies</td><td>CS owner vs sales rep</td><td>Both</td></tr>
-<tr><td>8</td><td>Strategic / large groups</td><td>Some say enterprise or &quot;top six&quot; customers still get a formal call</td><td>Whether they get a different email 1</td></tr>
-<tr><td>9</td><td>Customer-facing word for &quot;live&quot;</td><td>onboarded / live / released</td><td>Both</td></tr>
-</table></div><p><b>Assets needed:</b></p>
-<ul>
-<li>Video and FAQ updated from &quot;3–4 weeks&quot; to the new promise.</li>
-<li>Public booking link.</li>
-<li>Short (~5 slide) baseline report.</li>
-<li>Score guide, add-users guide and curation guide links on howto.bonafide.ai.</li>
-</ul>
-<p><b>Not in the emails on purpose:</b></p>
-<ul>
-<li>Requests for property data or the onboarding sheet (missing data goes to the deal owner).</li>
-<li>The Hilton/Hyatt crawler workaround (internal only).</li>
-<li>The word &quot;kickoff&quot;.</li>
-</ul></section>
-<footer><p>Drafted Dec 16 from the Dec 11–15 onboarding meetings and working docs.</p></footer></div></main></body></html>
+<p><b>In 30 days</b> we'll show you where you started, where you are now, and how AI is using your information. I'll send a time for that check-in; it's the one call worth having.</p>
+<p>Questions before then? Just reply, or <a class="lk" title="BOOKING-LINK">pick a time</a>.</p>
+<p><span class="tok">{{owner.firstname}}</span></p><div class="sig"><span class="tok">{{owner.firstname}} {{owner.lastname}}</span><br>Customer Success, Bonafide<br><a class="lk">Book time with me</a> · <a class="lk">howto.bonafide.ai</a></div></div></div></section><section id="e2e"><h2>Email 2 · New properties live · existing customer</h2><div class="note"><p><b>Sent:</b> when the added properties are in production, once per deal, from the CS owner's inbox, as a reply on the email 1 thread.</p></div>
+<div class="mail"><div class="hdr"><div><span>From</span><span class="tok">{{owner.firstname}}</span> at Bonafide</div>
+<div><span>Subject</span><b>Your new properties are live</b></div><div class="pv"><span>Inbox preview</span>Starting scores are in your dashboard, with answers ready to review.</div></div>
+<div class="body"><p>Hi <span class="tok">{{contact.firstname}}</span>,</p>
+<p><mark>[PROPERTY LIST]</mark> are now live in your <a class="lk" title="PLATFORM-LINK">Bonafide dashboard</a>, on your existing subdomain, so there's nothing to set up.</p>
+<p>Their starting AI Alignment Scores are in the dashboard, and their drafted answers are marked <i>Unverified</i>, waiting for your review. Start with any question that has no answer yet. <mark>[AUTO-ACCEPT LINE, IF APPROVED]</mark> <a class="lk" title="CURATION-GUIDE-LINK">How to review answers</a></p>
+<p>We'll include them in your next check-in. Any questions, just reply.</p>
+<p><span class="tok">{{owner.firstname}}</span></p><div class="sig"><span class="tok">{{owner.firstname}} {{owner.lastname}}</span><br>Customer Success, Bonafide<br><a class="lk">Book time with me</a> · <a class="lk">howto.bonafide.ai</a></div></div></div></section>
+<section id="fmt"><h2>Formatting and sending</h2><div class="guide"><h3></h3><p>The aim: each email reads like a short note from a person, not a newsletter, and every link opens cleanly for someone outside Bonafide.</p><h3>Sending</h3><ul>
+<li><b>Send from the CS owner's own inbox</b> (HubSpot 1:1 email from the ticket owner, connected inbox), not as a marketing email. It lands in Primary, not Promotions, and replies come back to a person and stay on the thread.</li>
+<li><b>Email 2 is a reply-all on email 1's thread.</b> Two emails in one conversation, with everyone the customer CC'd already on it.</li>
+<li>Plain layout: no banner, no header image, no colored blocks. Bold only for the action in each paragraph. At most one button (email 2's login).</li>
+</ul><h3>Links</h3><ul>
+<li><b>Descriptive link text, never a bare URL.</b> "Getting started with Bonafide", not <code>https://...</code>.</li>
+<li><b>No more than four links in an email.</b> Every extra link is something to ignore, and link-heavy emails score worse with spam filters.</li>
+<li><b>No link shorteners</b> (bit.ly and similar): spam filters penalize them and customers distrust them.</li>
+<li><b>Only bonafide.ai links</b> (howto.bonafide.ai, the platform, the booking page). Customers see a familiar domain, and it looks like one product.</li>
+<li><b>Never link Google Drive files to customers.</b> Outside Bonafide, a Drive link usually shows a "request access" screen, which is the least professional moment in the whole flow. The kickoff video and the client FAQ are in Drive today: move them to howto.bonafide.ai or HubSpot Files first.</li>
+</ul><h3>One "Getting started" page instead of a list of links</h3><p>Email 1 links to one page on howto.bonafide.ai that holds: the 5-minute video (playing on the page), the FAQ as a page rather than a PDF, the guides in the order they'll need them (log in, add users, review answers, connect subdomain), and the booking link. One link in the email, and when a guide changes, no template has to.</p><h3>Video</h3><p>Email can't play video. If the video shows in the email at all, use a still from it with a play symbol, linking to the Getting started page. Host it on the page (or HubSpot video), not Drive or a raw .mp4, so it plays in the browser and HubSpot can tell us who watched.</p><h3>Attachments</h3><ul>
+<li><b>None by default.</b> Attachments are what trigger spam filters and "is this safe to open?" moments, they can't be updated after sending, and we can't see whether they were opened.</li>
+<li>The baseline report lives in the platform; link to it. If a PDF is ever needed (for example, a customer who wants to forward it), keep it under 2 MB and name it plainly: <code><span class="tok">{{Company}}</span> Bonafide baseline report.pdf</code>.</li>
+</ul><h3>Subject and preview text</h3><ul>
+<li>Subject under 50 characters, with the customer's name, no "Welcome to" boilerplate in both emails.</li>
+<li>Always set preview text (the grey line inboxes show after the subject); otherwise inboxes show "Hi Name, ..." or a link.</li>
+</ul><h3>Signature (the same on every email)</h3><p>First Last<br>Customer Success, Bonafide<br>Book time with me · howto.bonafide.ai<br>Small logo optional. No quotes, no badges, no social icons, no confidentiality footer.</p><h3>Personalization tokens</h3><p>Every <code>{{ }}</code> token needs a fallback in HubSpot (e.g. first name → "there"), so nobody receives "Hi ,". The workflow should not send if <code>company.name</code> or the owner is empty.</p><h3>Before switching it on</h3><p>Send each email to a Gmail and an Outlook address and read it on a phone: check the preview text, that every link opens without a login or access screen, and that the button shows in Outlook.</p></div></section>
+<section id="open"><h2>Open questions</h2><table><tr><th>#</th><th>Decision</th><th>Detail</th><th>Affects</th></tr><tr><td>1</td><td>Turnaround promise</td><td>"72 hours" (CEO, engineering) vs "about a week" (working session) vs "7 business days / 1.5 weeks" (manager). Drafts say <b>7 business days</b>.</td><td>Both</td></tr><tr><td>2</td><td>Can the DNS step start before the build is done?</td><td>CEO: yes, with a "coming soon" page. Engineering: no, the CNAME only exists after onboarding.</td><td>If yes, email 1 can carry the setup step</td></tr><tr><td>3</td><td>DNS record validity window</td><td>6 hours vs 72 hours vs about 1 hour in different notes; the help guide describes two codes, engineering describes one CNAME</td><td>Email 2, step 3</td></tr><tr><td>4</td><td>Auto-accept unreviewed answers</td><td>7 business days proposed, not final; old messaging said 30 days</td><td>Email 2, step 4</td></tr><tr><td>5</td><td>What the score measures (wording)</td><td>Product hasn't confirmed; plan says don't call it a citation rate</td><td>Email 2, step 2</td></tr><tr><td>6</td><td>Login</td><td>Separate platform invite (often lands in spam) vs login in our email. Preference: <b>one email from us</b>. Never a password in email; ask product whether the platform can give us a one-time invite/magic link to put in email 2, or send its invite from our address.</td><td>Email 2, step 1</td></tr><tr><td>7</td><td>Who signs and owns replies</td><td>CS owner vs sales rep</td><td>Both</td></tr><tr><td>8</td><td>Strategic / large groups</td><td>Some say enterprise or "top six" customers still get a formal call</td><td>Whether they get a different email 1</td></tr><tr><td>9</td><td>Customer-facing word for "live"</td><td>onboarded / live / released</td><td>Both</td></tr><tr><td>10</td><td>Show the baseline score at turnover, or hold it for the 30-day check-in?</td><td>Exec: send the baseline automatically and explain each section. CS proposal: lead with "what to expect", show growth at 30 days. Middle option: score shown as "day 0" with one line, no walkthrough; the 30-day check-in is the first value call (start vs now).</td><td>Email 2, step 2; the video</td></tr></table></section></div></main></body></html>

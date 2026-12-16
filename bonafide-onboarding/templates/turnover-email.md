@@ -2,7 +2,7 @@
 
 **Sent:** when the properties are in production (HubSpot: Send Platform Access), once per deal, from the CS owner's inbox, **as a reply-all on the email 1 thread**, so the domain contact and added teammates are already on it.
 Goal: "done when a customer can access and understand the release without attending a call."
-The starting-score line follows the middle option in open question 10; change it once that's decided.
+The login line is a single button. The starting-score line follows the middle option in open question 10; change it once that's decided.
 
 ---
 
@@ -13,7 +13,9 @@ Hi {{contact.firstname}},
 
 {{company.name}} is live in Bonafide.
 
-**[ Log in to Bonafide ]** ← one button. [IF THE PLATFORM CAN GIVE US A ONE-TIME LOGIN LINK, IT GOES HERE. OTHERWISE: "Your login invite comes in a separate email from [PLATFORM SENDER]. If it isn't in your inbox in a few minutes, check spam."]
+**[ Log in to Bonafide ]**
+
+[IF THE PLATFORM CAN GIVE US A ONE-TIME LOGIN LINK, IT GOES HERE. OTHERWISE: "Your login invite comes in a separate email from [PLATFORM SENDER]. If it isn't in your inbox in a few minutes, check spam."]
 
 **Your starting point.** Each property has an AI Alignment Score from 200 to 850, a bit like a credit score: [STARTING SCORES OR RANGE]. Most properties start low, because AI hasn't had verified information about them before. The score rises as you do the two things below, and at your 30-day check-in we'll show you how far it has moved. [What the score measures](SCORE-GUIDE-LINK)
 
