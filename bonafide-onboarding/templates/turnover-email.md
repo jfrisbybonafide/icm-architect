@@ -15,7 +15,7 @@ Hi {{contact.firstname}},
 
 **[ Log in to Bonafide ]**
 
-[IF THE PLATFORM CAN GIVE US A ONE-TIME LOGIN LINK, IT GOES HERE. OTHERWISE: "Your login invite comes in a separate email from [PLATFORM SENDER]. If it isn't there in a few minutes, check spam."]
+Your login is in a separate email from [PLATFORM SENDER], with a temporary password you can change once you're in. If it isn't there in a few minutes, check spam.
 
 We've built a verified profile for each of your properties, so AI assistants like ChatGPT have accurate information to work from. Each property also has a starting AI Alignment Score (200 to 850, like a credit score). Most start low, and that's expected: it's the "before" we'll measure progress against. Yours: [STARTING SCORES OR RANGE].
 
