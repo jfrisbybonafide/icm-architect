@@ -40,6 +40,9 @@ Leadership asked for an agent that, the moment a deal closes, pulls property nam
 
 The engineering sheet (`hospitalityOnboarding`) is still how engineering receives the build, so the skill keeps writing it. What's retired is the *customer-facing* onboarding sheet or form.
 
+## Engineering build (next to automate)
+Same method as the final review: record an engineer onboarding one client end to end (screen + narration), turn it into a skill, run it in **shadow mode** next to the engineer on 2–3 real tickets, then let it run with one approval gate. Needs: engineering lead to own it, which tools/APIs the build touches (prefer APIs over clicking), a non-prod place to test, and its own credentials (Keychain, never in files). Then the whole chain is: close → `/onboarding-ticket` → build skill → `/final-review` → turnover email, with you approving at each gate until the runs are clean.
+
 ## Phase 3: later, in parallel
 - Reduce the dev handoff to "review and submit" (already the shape of `/onboarding-ticket`'s single approval gate).
 - Customer-facing agent pointed at the help site and the Omni alignment dashboard. **Before building:** find out who (if anyone) is already working on it and when clients get the Omni dashboard in their own control panel.

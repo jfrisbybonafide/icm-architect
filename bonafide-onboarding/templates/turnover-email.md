@@ -1,6 +1,6 @@
 # Email 2: platform access, new customer (DRAFT v2)
 
-**Sent:** when the properties are in production (HubSpot: Send Platform Access), once per deal, to the signing contact. **Reply-all to the thread from email 1**, so the domain contact and added teammates are already on it.
+**Sent:** when the properties are in production (HubSpot: Send Platform Access), once per deal, to the signing contact. **Reply all on the thread from email 1**, so the domain contact and added teammates are already on it.
 Goal: "done when a customer can access and understand the release without attending a call."
 
 ---
