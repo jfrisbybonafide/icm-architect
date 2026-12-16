@@ -15,6 +15,8 @@ Source: the Dec 15 call with your manager (`context/2026-12-15-onboarding-automa
 | 6 | Product turnover email | "Product turnover date" set in HubSpot | HubSpot workflow; skill sets the date after your yes | **Draft:** `templates/turnover-email.md` |
 | 7 | Baseline review call + subdomain check | Customer books from email; you chase strategic accounts | You | Manual |
 
+**Where you see it:** the command center (https://claude.ai/artifact/L4YF8pTV4gqBqfi7TCe12k) is your personal view and approval queue; HubSpot is the record and the leadership reports (`HUBSPOT-SETUP.md`).
+
 Every step logs its date to `runs/timeline.csv` (close, handoff to dev, final review, prod, turnover), so the before/after story for leadership is measured, not estimated.
 
 ## Phase 1: this week

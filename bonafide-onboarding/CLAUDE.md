@@ -18,11 +18,13 @@ Start it from this folder so the skills load: `cd bonafide-onboarding && claude 
 - `runs/<TICKET>/`: per-run working files (expected values, evidence, report). Git-ignored, because it holds customer data.
 - `archive/`: the ADHOC-372 prompts these skills were built from.
 - `ROADMAP.md`: what we're automating next (welcome email, turnover email, HubSpot and Jira triggers) and the open blockers.
+- `dashboard/`: the command center page (`index.html`) and its approval-queue format (`QUEUE.md`). Live at https://claude.ai/artifact/L4YF8pTV4gqBqfi7TCe12k
+- `HUBSPOT-SETUP.md`: what to build in HubSpot (pipeline stages, properties, workflows, reports).
 - `templates/`: welcome emails (new and existing customer) and the product turnover email: drafts for HubSpot.
 - `context/`: call notes and transcripts behind the roadmap (names replaced with roles).
 
 ## Rules for every run (non-negotiable)
-1. **One approval gate.** Nothing is posted, created, transitioned, reassigned, written to a sheet or sent in chat until the user has seen the exact text or rows and said yes. Show everything at one gate. Do not ask in pieces.
+1. **One approval gate** (in the command center queue when available, else the terminal). Nothing is posted, created, transitioned, reassigned, written to a sheet or sent in chat until the user has seen the exact text or rows and said yes. Show everything at one gate. Do not ask in pieces.
 2. **Jira and Sheets through connectors only.** Never type into Jira or Google Sheets in the browser. In testing, stray keystrokes there fired shortcuts.
 3. **The browser is read-only on the control panel.** Filters, toggles, sorting, showing columns and opening record modals are fine. Never click Truth/Edit/Save, status pills or badges, or the top-bar chat icon. Never open Settings > Auth Key or User Management. Never type unless you have just clicked into a search or filter box and confirmed it has focus. Never use keyboard shortcuts.
 4. **Use your own tab group.** Don't touch the user's other tabs. Clear All and turn Peers off on every page before leaving it.

@@ -18,6 +18,7 @@ Edit this file when something changes. Values marked **TBD** are asked once and 
 | Crawl-check instance | `bonafidebot-1` |
 | Crawl-check body | `{"urls": [...], "threads": 8, "timeout": 5, "user_agent": "", "undetected": false}` |
 | Customer chat spaces | Google Chat, named `cs-<customer>` (for example `cs-host-hotels`) |
+| Command center | https://claude.ai/artifact/L4YF8pTV4gqBqfi7TCe12k (artifact slug `9a5c1ed6-de75-4e47-a4db-c539db0d3c1d`; queue format in `dashboard/QUEUE.md`) |
 | Context site | https://context.bonafide.ai (updated by the developer at the production push) |
 
 ## hospitalityOnboarding columns

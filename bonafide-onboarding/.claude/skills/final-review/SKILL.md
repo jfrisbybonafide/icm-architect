@@ -58,6 +58,8 @@ Show the user, in one message:
 
 Ask: "Post this comment, move ADHOC-xxx to <status>, and reassign it to <developer>?" Wait for an explicit yes. If the user edits the text, use their version exactly.
 
+**Command center (preferred when available):** instead of waiting in the terminal, write the gate as one queue item, as `dashboard/QUEUE.md` describes: kind `final-review`, the verdict in `summary`, the exact comment in `text` (HTML with mentions), and actions comment → transition → reassign. Tell the user it's waiting in the command center (link in `config.md`), then poll the item. On `done`, skip to Phase 6 step 4 (re-read and confirm). On `returned`, apply the note and queue a new item. On `failed`, re-read the ticket and report what took effect.
+
 ## Phase 6: act (only after yes)
 1. Post the comment with the Atlassian connector. For @-mentions use HTML content format with `<span data-type="mention" data-user-id="ACCOUNT_ID">@Name</span>`.
 2. Transition the status, using the transition the connector lists for the target status. Fill `final_review` with today in `runs/timeline.csv` for this ticket (add the row if missing).
@@ -68,7 +70,7 @@ Ask: "Post this comment, move ADHOC-xxx to <status>, and reassign it to <develop
 1. Read the new comments. Confirm the developer says it is in production, and whether context sites were updated (if the ticket has a context-site AC and they didn't say so, draft a one-line reply asking).
 2. If the last review had failures, re-check only those items in the QA control panel (and in production if `config.md` has its URL).
 3. Draft the customer chat message for the `cs-<customer>` space, in the team's usual form: "<Property list> onboarding data is in production" tagging the account contact and the Omni engineer. Find who to tag from earlier "in production" messages in that space (read in Chrome; do not type there).
-4. Approval gate: show the reply comment (if any), the chat message, and the proposed status (ask the user whether to close it as Closed: Done or leave it for the developer). After yes: post the Jira reply via the connector. For the chat message, open the space in Chrome, click into the message box, confirm focus, paste the approved text, and send. Then report what was done and remind the user to mark the customer success task done if you could not.
+4. Approval gate (one queue item of kind `post-prod` when the command center is available: the chat message in `text`, the Jira reply and status change as actions, the chat send as `manual`): show the reply comment (if any), the chat message, and the proposed status (ask the user whether to close it as Closed: Done or leave it for the developer). After yes: post the Jira reply via the connector. For the chat message, open the space in Chrome, click into the message box, confirm focus, paste the approved text, and send. Then report what was done and remind the user to mark the customer success task done if you could not.
 5. **Product turnover.** At the same gate, also show:
    - the turnover email filled in from `templates/turnover-email.md` (subdomain from the Jira ticket; leave any `[ ]` still undecided visibly unfilled), and
    - the proposed HubSpot update: set "product turnover date" to today on the customer's onboarding ticket or deal (only if that property exists; check with the HubSpot connector and otherwise say the email must be sent by hand).

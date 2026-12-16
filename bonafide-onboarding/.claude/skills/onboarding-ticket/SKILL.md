@@ -64,6 +64,8 @@ Show in one message:
 
 Ask: "Append these rows and create the ticket in Scoping?" Wait for an explicit yes. Apply any edits the user makes exactly.
 
+**Command center (preferred when available):** write the gate as one queue item (`dashboard/QUEUE.md`): kind `onboarding-ticket`, the crawl results, rows table, duplicates and the exact ticket in `text` (`editable: true` so the description can be adjusted), no `actions`, and `manual`: "append the rows to hospitalityOnboarding, create the ADHOC Task, move it to Scoping". The page then marks it `approved` and you run Phase 6 with the (possibly edited) text, then merge `status: done`.
+
 ## Phase 6: act (only after yes)
 1. Append the rows with the Sheets connector (append after the last row; do not overwrite). Re-read the rows and confirm.
 2. Create the Jira issue in project ADHOC, type Task, with the summary, description and priority. Then transition it to **Scoping**. Re-read and confirm the key, status and priority.

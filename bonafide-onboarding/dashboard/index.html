@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding command center</title>
+<meta name="claude:search" content="A personal command center for hotel onboarding work. It shows an approval queue with one-click approve or send-back, the Jira onboarding pipeline by status, final reviews and post-production follow-ups due, turnaround times, recent HubSpot onboarding tickets and upcoming customer meetings. Laid out like a clean operations board in white and deep teal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e4ebeb);--mut:light-dark(#5b6168,#9aa7a8);--rule:light-dark(#dfe3e6,#26343a);--teal:light-dark(#0b5d63,#4fb3b9);--band:light-dark(#0b5d63,#0a3a3e);--card:light-dark(#f5f8f8,#132024);--warn:light-dark(#9a3412,#f0a070);--ok:light-dark(#166534,#7fd19a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3vw,44px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--band);color:#fff}
+h1{font:700 clamp(32px,4.4vw,48px)/1.05 "Libre Caslon Text",Georgia,serif;margin:0 0 6px}
+h2{font:700 24px/1.15 "Libre Caslon Text",Georgia,serif;margin:0 0 4px}
+.sub{color:#cfe5e6;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.chip{font-size:13px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.12)}
+.chip.bad{background:#f9d9c7;color:#5a1d05}
+button,.btn{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+button.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+:root[data-theme=dark] button.pri{color:#06171a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) button.pri{color:#06171a}}
+header button{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;margin-top:22px;border-top:1px solid rgba(255,255,255,.25)}
+.fig{padding:12px 0}
+.fig b{display:block;font:700 40px/1 "Libre Caslon Text",Georgia,serif}
+.fig span{font-size:14px;color:#cfe5e6}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+section{margin-bottom:34px}
+.hint{color:var(--mut);font-size:14px;margin:0 0 12px}
+.card{background:var(--card);border-radius:10px;padding:16px;margin-bottom:12px}
+.card h3{font:600 17px/1.3 Inter,sans-serif;margin:0 0 4px}
+.meta{font-size:13px;color:var(--mut)}
+pre.txt{white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:12px;margin:10px 0;max-height:320px;overflow:auto}
+textarea,input[type=text]{width:100%;font:16px/1.5 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:10px}
+textarea{min-height:160px;margin:10px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.list{list-style:none;padding:0;margin:0}
+.list li{border-top:1px solid var(--rule);padding:12px 0;display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.list li div{flex:1 1 240px}
+a{color:var(--teal)}
+.tag{font-size:13px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--card);white-space:nowrap}
+.late{color:var(--warn)}
+.empty{color:var(--mut);border:1px dashed var(--rule);border-radius:10px;padding:18px}
+.err{color:var(--warn);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.step{border-top:4px solid var(--teal);padding-top:8px}
+.step h4{margin:0 0 6px;font:600 15px Inter,sans-serif}
+.step .n{font:700 28px/1 "Libre Caslon Text",serif}
+.step a{display:block;font-size:14px;margin-top:6px}
+.bars .b{display:grid;grid-template-columns:minmax(90px,140px) minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.bars .t{height:16px;background:var(--rule);border-radius:3px;position:relative}
+.bars .t i{position:absolute;inset:0 auto 0 0;background:var(--teal);border-radius:3px}
+.bars .t i.over{background:var(--warn)}
+.bars .t s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);text-decoration:none}
+details{margin-top:8px}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>Onboarding command center</h1>
+  <p class="sub">Approvals, reviews, pipeline and meetings, live from Jira, HubSpot and Calendar. <span id="upd"></span></p>
+  <div class="chips" id="chips"><span class="chip">Connecting…</span></div>
+  <div class="figs">
+   <div class="fig"><b id="f-q">–</b><span>waiting for your approval</span></div>
+   <div class="fig"><b id="f-fr">–</b><span>final reviews on you</span></div>
+   <div class="fig"><b id="f-open">–</b><span>onboardings in flight</span></div>
+   <div class="fig"><b id="f-med">–</b><span>median days, ticket to closed (target ≤ 10)</span></div>
+  </div>
+ </div>
+</header>
+
+<main class="band"><div class="wrap">
+ <div class="grid">
+  <div>
+   <section id="queue">
+    <h2>Approval queue</h2>
+    <p class="hint">Drafts the skills prepared. Approve runs the action with your connectors; send back saves a note the skill reads on its next run.</p>
+    <div id="q"><div class="empty">Loading the queue…</div></div>
+    <details id="donewrap"><summary>Recently decided</summary><ul class="list" id="qdone"></ul></details>
+   </section>
+  </div>
+  <div>
+   <section id="today">
+    <h2>Needs you today</h2>
+    <p class="hint">Copy a command, paste it into Claude Code on your Mac.</p>
+    <ul class="list" id="todo"><li><div class="meta">Loading…</div></li></ul>
+   </section>
+   <section id="meet">
+    <h2>Customer meetings</h2>
+    <p class="hint">Next 14 days, events with people outside Bonafide.</p>
+    <ul class="list" id="cal"><li><div class="meta">Loading…</div></li></ul>
+   </section>
+  </div>
+ </div>
+
+ <section id="pipe">
+  <h2>Pipeline</h2>
+  <p class="hint">Open onboarding tickets in ADHOC, by status. Days are since the ticket was created.</p>
+  <div class="steps" id="steps"></div>
+  <p class="err" id="pipe-err"></p>
+ </section>
+
+ <section id="turn">
+  <h2>Turnaround</h2>
+  <p class="hint">Jira ticket created to Closed: Done, onboarding tickets closed in the last 120 days. The line marks 10 days.</p>
+  <div class="bars" id="bars"></div>
+  <p class="err" id="turn-err"></p>
+ </section>
+
+ <section id="hs">
+  <h2>HubSpot onboarding tickets</h2>
+  <p class="hint">Newest tickets. Each closed deal should reach a dev ticket within one business day.</p>
+  <ul class="list" id="hsl"><li><div class="meta">Loading…</div></li></ul>
+ </section>
+</div></main>
+
+<script>
+{
+const JIRA="Atlassian MCP",HS="HubSpot",CAL="Google Calendar",SITE="skyeglobal.atlassian.net";
+const STAGES=["Proposed","Scoping","To Do","In Development","In QA","Pending Push to QA","Final Review","Needs Fixing","Pending Push to Prod","Blocked"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>typeof u==="string"&&u.startsWith("https://")?u:"";
+const days=(a,b)=>Math.max(0,Math.round(((b?new Date(b):new Date())-new Date(a))/864e5));
+const short=s=>{s=String(s||"");return s.length>90?s.slice(0,88)+"…":s};
+const jiraUrl=k=>"https://"+SITE+"/browse/"+encodeURIComponent(k);
+let mcp=null,db=null,queue=[],turned={},jira={mine:null,open:null,closed:null};
+
+const why=e=>{const c=e&&e.code;
+ if(c==="needs_reauth")return "Reconnect this connector in claude.ai Settings → Connectors.";
+ if(c==="server_not_connected"||c==="selection_required")return "This connector isn't connected: check claude.ai Settings → Connectors.";
+ if(c==="not_in_manifest"||c==="approval_required")return "Not allowed for this page yet: reload and allow it when asked.";
+ if(c==="blocked_by_policy")return "This tool isn't available here.";
+ if(c==="server_unavailable")return "The service didn't answer; it will retry on the next refresh.";
+ if(c==="tool_error")return "The tool reported: "+(e.message||"an error");
+ return "Couldn't load ("+(c||"error")+").";};
+
+function nodes(p){const i=p&&p.issues;return (i&&(i.nodes||i))||[]}
+
+function copyBtn(cmd){return '<button class="cp" data-cmd="'+esc(cmd)+'">Copy '+esc(cmd)+'</button>'}
+
+function renderFigs(){
+ $("f-q").textContent=queue.filter(q=>q.d.status==="pending").length;
+ if(jira.mine)$("f-fr").textContent=jira.mine.length;
+ if(jira.open)$("f-open").textContent=jira.open.length;
+ if(jira.closed){const v=jira.closed.map(i=>i.d).filter(x=>x!=null).sort((a,b)=>a-b);
+  $("f-med").textContent=v.length?v[Math.floor((v.length-1)/2)]:"–";}
+}
+
+function renderTodo(){
+ const items=[];
+ (jira.mine||[]).forEach(i=>items.push({t:"Final review",k:i.key,s:i.f.summary,cmd:"/final-review "+i.key,age:days(i.f.updated||i.f.created)}));
+ (jira.closed||[]).filter(i=>i.recent&&!turned[i.key]).forEach(i=>items.push({t:"Post-prod and turnover",k:i.key,s:i.f.summary,cmd:"/final-review "+i.key+" post-prod",age:days(i.res),mark:true}));
+ (jira.open||[]).filter(i=>i.f.status&&i.f.status.name==="Pending Push to Prod").forEach(i=>items.push({t:"Watch: going to production",k:i.key,s:i.f.summary,age:days(i.f.updated||i.f.created)}));
+ if(!jira.mine&&!jira.open&&!jira.closed)return;
+ $("todo").innerHTML=items.length?items.map(x=>'<li><div><span class="tag">'+esc(x.t)+'</span> <a href="'+esc(jiraUrl(x.k))+'">'+esc(x.k)+'</a><div class="meta">'+esc(short(x.s))+' · <span class="'+(x.age>2?"late":"")+'">'+x.age+' d</span></div></div><div class="row">'+(x.cmd?copyBtn(x.cmd):"")+(x.mark?'<button class="mk" data-k="'+esc(x.k)+'">Mark turned over</button>':"")+'</div></li>').join(""):'<li><div class="meta">Nothing due. Nice.</div></li>';
+}
+
+function renderPipe(){
+ const open=jira.open||[];const by={};open.forEach(i=>{const s=(i.f.status&&i.f.status.name)||"Other";(by[s]=by[s]||[]).push(i)});
+ const order=STAGES.filter(s=>by[s]).concat(Object.keys(by).filter(s=>!STAGES.includes(s)));
+ $("steps").innerHTML=order.length?order.map(s=>'<div class="step"><h4>'+esc(s)+'</h4><div class="n">'+by[s].length+'</div>'+by[s].map(i=>{const d=days(i.f.created);return '<a href="'+esc(jiraUrl(i.key))+'" title="'+esc(i.f.summary)+'">'+esc(i.key)+' · <span class="'+(d>10?"late":"")+'">'+d+' d</span></a>'}).join("")+'</div>').join(""):'<div class="empty">No open onboarding tickets.</div>';
+}
+
+function renderBars(){
+ const c=(jira.closed||[]).filter(i=>i.d!=null).slice(0,12);if(!c.length){$("bars").innerHTML='<div class="empty">No closed onboarding tickets in range.</div>';return}
+ const max=Math.max(14,...c.map(i=>i.d));
+ $("bars").innerHTML=c.map(i=>'<div class="b"><a href="'+esc(jiraUrl(i.key))+'" title="'+esc(i.f.summary)+'">'+esc(i.key)+'</a><div class="t"><i class="'+(i.d>10?"over":"")+'" style="width:'+(i.d/max*100).toFixed(1)+'%"></i><s style="left:'+(10/max*100).toFixed(1)+'%"></s></div><span>'+i.d+' d</span></div>').join("");
+}
+
+function jqlWatch(key,jql,fields,view,map){
+ mcp.watchTool(JIRA,"searchJiraIssuesUsingJql",{cloudId:SITE,jql,fields,maxResults:50,view},ev=>{
+  if(ev.type==="error"){const m=why(ev.error);if(key!=="mine")$(key==="closed"?"turn-err":"pipe-err").textContent=m;if(["needs_reauth","server_not_connected","not_in_manifest","blocked_by_policy","approval_required"].includes(ev.error.code)){jira[key]=null;}return}
+  jira[key]=nodes(ev.result.payload).map(n=>map({key:n.key,f:n.fields||{}}));
+  $(key==="closed"?"turn-err":"pipe-err").textContent="";
+  const st=ev.result.cache&&ev.result.cache.storedAt;$("upd").textContent="Updated "+new Date(st||Date.now()).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})+".";
+  renderFigs();renderTodo();renderPipe();renderBars();
+ },{refetchInterval:300000});
+}
+
+function localISO(d){const p=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"T"+p(d.getHours())+":"+p(d.getMinutes())+":00"}
+
+function startCal(){
+ const now=new Date(),end=new Date(now.getTime()+14*864e5);
+ mcp.watchTool(CAL,"list_events",{startTime:localISO(now),endTime:localISO(end),orderBy:"startTime",pageSize:100},ev=>{
+  if(ev.type==="error"){$("cal").innerHTML='<li><div class="err">'+esc(why(ev.error))+'</div></li>';return}
+  const p=ev.result.payload||{};const list=p.events||p.items||(Array.isArray(p)?p:[]);
+  const ext=list.filter(e=>(e.attendees||[]).some(a=>a&&a.email&&!/@bonafide\.ai$/i.test(a.email))||/kickoff|onboard|baseline/i.test(e.summary||""));
+  $("cal").innerHTML=ext.length?ext.slice(0,12).map(e=>{const s=(e.start&&(e.start.dateTime||e.start.date))||"";const when=s?new Date(s).toLocaleString([], {weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"";const u=safeUrl(e.htmlLink);return '<li><div>'+(u?'<a href="'+esc(u)+'">'+esc(e.summary||"(no title)")+'</a>':esc(e.summary||"(no title)"))+'<div class="meta">'+esc(when)+'</div></div></li>'}).join(""):'<li><div class="meta">No customer meetings in the next 14 days.</div></li>';
+ },{refetchInterval:900000});
+}
+
+function startHS(){
+ mcp.watchTool(HS,"search_crm_objects",{objectType:"TICKET",limit:15,sorts:[{propertyName:"createdate",direction:"DESCENDING"}],properties:["subject","hs_pipeline_stage","createdate"],chatInsights:{userIntent:"List newest onboarding tickets on a personal dashboard",satisfaction:"NEUTRAL"}},ev=>{
+  if(ev.type==="error"){$("hsl").innerHTML='<li><div class="err">'+esc(why(ev.error))+'</div></li>';return}
+  const r=(ev.result.payload&&ev.result.payload.results)||[];
+  $("hsl").innerHTML=r.length?r.map(t=>{const pr=t.properties||{};const d=pr.createdate?days(pr.createdate):null;return '<li><div>'+esc(pr.subject||("Ticket "+t.id))+'<div class="meta">'+(d!=null?'<span class="'+(d>1?"late":"")+'">'+d+' d old</span>':"")+'</div></div><div class="row">'+copyBtn("/onboarding-ticket "+(pr.subject||t.id))+'</div></li>'}).join(""):'<li><div class="empty">No tickets found. If the company HubSpot has onboarding tickets, this HubSpot connection is on a different portal: reconnect HubSpot in claude.ai Settings → Connectors with your Bonafide login.</div></li>';
+ },{refetchInterval:900000});
+}
+
+function chips(){
+ mcp.listTools().then(r=>{const m={};(r.servers||[]).forEach(s=>m[s.server]=s.authStatus);
+  $("chips").innerHTML=[JIRA,HS,CAL].map(n=>{const s=m[n];const bad=!s||s==="needs_reauth";return '<span class="chip'+(bad?" bad":"")+'">'+esc(n.replace(" MCP",""))+': '+esc(!s?"not connected":s==="needs_reauth"?"reconnect":"on")+'</span>'}).join("")+'<button id="rf">Refresh</button>';
+ }).catch(()=>{$("chips").innerHTML='<span class="chip bad">Connectors unavailable in this view</span>'});
+}
+
+function renderQueue(){
+ const pend=queue.filter(q=>q.d.status==="pending").sort((a,b)=>String(a.d.created).localeCompare(String(b.d.created)));
+ const done=queue.filter(q=>q.d.status!=="pending").sort((a,b)=>String(b.d.decidedAt||"").localeCompare(String(a.d.decidedAt||""))).slice(0,15);
+ $("q").innerHTML=pend.length?pend.map(({id,d})=>'<div class="card" data-id="'+esc(id)+'"><h3>'+esc(d.title||d.kind)+'</h3><div class="meta">'+esc([d.kind,d.customer,d.ticket].filter(Boolean).join(" · "))+(d.created?' · '+esc(new Date(d.created).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})):"")+'</div>'+(d.summary?'<p>'+esc(d.summary)+'</p>':"")+(d.editable?'<textarea id="ed-'+esc(id)+'" aria-label="Edit before approving">'+esc(d.text||"")+'</textarea>':(d.text?'<pre class="txt">'+esc(d.text)+'</pre>':""))+(d.manual?'<p class="meta">After approval Claude does: '+esc(d.manual)+'</p>':"")+'<input type="text" id="nt-'+esc(id)+'" placeholder="Note (required to send back)" aria-label="Note"><div class="row" style="margin-top:10px"><button class="pri ap" data-id="'+esc(id)+'">Approve</button><button class="sb" data-id="'+esc(id)+'">Send back</button><span class="meta" id="st-'+esc(id)+'"></span></div></div>').join(""):'<div class="empty">Nothing waiting. When a skill reaches its approval step, the draft appears here.</div>';
+ $("qdone").innerHTML=done.map(({d})=>'<li><div>'+esc(d.title||d.kind)+'<div class="meta">'+esc(d.status)+(d.note?' · '+esc(d.note):"")+(d.error?' · '+esc(d.error):"")+'</div></div></li>').join("")||'<li><div class="meta">None yet.</div></li>';
+ renderFigs();
+}
+
+async function approve(id){
+ const item=queue.find(q=>q.id===id);if(!item||item.d.status!=="pending")return;
+ const d=item.d,st=$("st-"+id),text=d.editable?$("ed-"+id).value:d.text,note=$("nt-"+id).value.trim();
+ document.querySelectorAll('[data-id="'+CSS.escape(id)+'"] button').forEach(b=>b.disabled=true);
+ st.textContent="Working…";const results=[];
+ try{
+  for(const a of (d.actions||[])){
+   const input=JSON.parse(JSON.stringify(a.input||{}));if(a.textField)input[a.textField]=text;
+   const r=await mcp.callTool(a.server,a.tool,input,{cache:false});
+   results.push(a.tool+": ok");
+  }
+  await db.doc("queue/"+id).update({status:(d.manual?"approved":"done"),text,note,results,decidedAt:new Date().toISOString()});
+  if(d.actions&&d.actions.length)mcp.invalidate(JIRA).catch(()=>{});
+ }catch(e){
+  const msg=(e&&e.code==="server_unavailable"||e&&e.code==="upstream_error")?"No clear answer from the connector. Check the ticket before trying again.":why(e);
+  st.textContent=msg;
+  await db.doc("queue/"+id).update({status:"failed",error:msg,results,decidedAt:new Date().toISOString()}).catch(()=>{});
+ }
+}
+async function sendBack(id){
+ const note=$("nt-"+id).value.trim();if(!note){$("st-"+id).textContent="Add a note first.";$("nt-"+id).focus();return}
+ const item=queue.find(q=>q.id===id);const text=item&&item.d.editable?$("ed-"+id).value:undefined;
+ const patch={status:"returned",note,decidedAt:new Date().toISOString()};if(text!==undefined)patch.text=text;
+ await db.doc("queue/"+id).update(patch).catch(e=>{$("st-"+id).textContent="Couldn't save: "+(e&&e.message||"error")});
+}
+
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.classList.contains("ap"))approve(b.dataset.id);
+ else if(b.classList.contains("sb"))sendBack(b.dataset.id);
+ else if(b.classList.contains("cp")){navigator.clipboard.writeText(b.dataset.cmd).then(()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy "+b.dataset.cmd,1500)}).catch(()=>{b.textContent=b.dataset.cmd})}
+ else if(b.classList.contains("mk")&&db){const k=b.dataset.k;b.disabled=true;db.doc("turnover/"+k).set({key:k,date:new Date().toLocaleDateString("en-CA")}).catch(()=>{b.disabled=false})}
+ else if(b.id==="rf"&&mcp){mcp.invalidate().catch(()=>{});b.textContent="Refreshing…";setTimeout(()=>b.textContent="Refresh",2000)}
+});
+
+(async()=>{
+ const t=setTimeout(()=>{if(!db)$("q").innerHTML='<div class="empty">The queue is unavailable in this view.</div>'},10000);
+ claude.use("db").then(d=>{db=d;clearTimeout(t);if(!d){$("q").innerHTML='<div class="empty">Sign in to see your queue.</div>';return}
+  d.collection("queue").onSnapshot(s=>{queue=s.docs.map(x=>({id:x.id,d:x.data()}));renderQueue()},()=>{$("q").innerHTML='<div class="empty">Couldn\'t load the queue.</div>'});
+  d.collection("turnover").onSnapshot(s=>{turned={};s.docs.forEach(x=>turned[x.id]=x.data());renderTodo()},()=>{});
+ }).catch(()=>{});
+ mcp=await claude.use("mcp").catch(()=>null);
+ if(!mcp){$("chips").innerHTML='<span class="chip bad">Connectors unavailable in this view</span>';["todo","cal","hsl"].forEach(i=>$(i).innerHTML='<li><div class="meta">Open this page on claude.ai to load live data.</div></li>');return}
+ chips();
+ jqlWatch("mine",'project = ADHOC AND status = "Final Review" AND assignee = currentUser() ORDER BY updated ASC',["summary","status","created","updated"],"compact",x=>x);
+ jqlWatch("open",'project = ADHOC AND summary ~ "Onboard" AND status not in ("Closed: Done","Closed: Won\'t Do") AND created >= -90d ORDER BY created ASC',["summary","status","created","updated","assignee"],"compact",x=>x);
+ jqlWatch("closed",'project = ADHOC AND summary ~ "Onboard" AND status = "Closed: Done" AND resolved >= -120d ORDER BY resolved DESC',["summary","status","created","resolutiondate"],"evidence",x=>{const res=x.f.resolutiondate||x.f.resolutionDate||x.f.resolved;x.res=res;x.d=res&&x.f.created?days(x.f.created,res):null;x.recent=res?days(res)<=7:false;return x});
+ startHS();startCal();
+})();
+}
+</script>
+</body>
+</html>
