@@ -1,36 +1,36 @@
-# Welcome email: new customer (DRAFT v1)
+# Email 1: welcome, new customer (DRAFT v2)
 
-Sent by HubSpot when the onboarding ticket is created. `{{ }}` are HubSpot personalization tokens; `[ ]` are links or facts still to fill in. Review with your manager before building it in HubSpot.
+**Sent:** automatically when the deal closes (HubSpot NEW CLOSED WON), **once per deal**, to the signing contact, from the CS owner.
+**Replaces:** the "Welcome and kickoff email" doc (which promised 3–4 weeks and asked for a kickoff call and the onboarding sheet).
+`{{ }}` = HubSpot tokens. `[ ]` = link or decision still needed (see open questions).
 
-**Subject:** Welcome to Bonafide: your AI alignment engine is already being built
+---
+
+**Subject:** Welcome to Bonafide: we've already started on {{company.name}}
 
 Hi {{contact.firstname}},
 
 Welcome to Bonafide, and thank you for choosing us for {{company.name}}.
 
-**We've already started.** Your properties are being set up now, and we plan to hand over your product within [7 business days]. There's nothing you need to send us to get started.
+**We've already started.** Your properties are being set up now from the information in your agreement and your official websites, and our curation agent fills in the gaps. There's nothing you need to send us for this to go ahead.
 
-**What the next few weeks look like:** [VIDEO LINK: onboarding overview, about X minutes]
-1. **Now:** we build your properties' data and AI alignment engine.
-2. **Within [7 business days]:** you get a second email with your login and your new subdomain.
-3. **Then:** you connect the subdomain and we walk you through your baseline AI alignment scores.
+**What happens next**
+1. **This week:** we build your properties in Bonafide.
+2. **Within 7 business days:** you'll get an email with your login, your first AI Alignment Scores, and a short guide to what they mean.
+3. **Then:** your web contact connects your subdomain (about 15 minutes), and you review the answers we've drafted for your properties.
 
-**The one thing we need from you: your subdomain contact.**
-Your Bonafide content will live on a subdomain of a website you control. In order of preference:
-1. Your **property website** (if you control its domain)
-2. Your **ownership** company website
-3. Your **management** company website
+**Two quick things that help us move faster.** Just reply to this email:
 
-Please **reply all and add the person who manages that domain** (your web or IT contact). We'll send them the DNS record to add when your product is ready. It usually takes them a few minutes.
+- **Who manages your website's domain?** Reply all and copy them, whether that's your IT team, web agency or hosting vendor. When your platform is ready we'll send them one short setup step. Where it goes, in order of preference: your property's own website, then your ownership group's site, then your management company's site. Until it's connected, your content is live on a Bonafide-hosted page, so nothing waits on it.
+- **Who else should have access?** Copy them on your reply and we'll add them. You'll have access automatically.
 
-**Want to talk it through?** Book a kickoff call here: [MEETING SCHEDULER LINK]. It's optional: we'll keep building either way.
+**Want the overview?**
+- 5-minute video: [VIDEO LINK]
+- Step-by-step guides: https://howto.bonafide.ai
+- FAQ: [FAQ LINK]
+
+**Questions?** We're happy to talk anything through. Pick a time here: [BOOKING LINK]. No call is needed to get started.
 
 Welcome aboard,
 {{owner.firstname}}
-[signature]
-
----
-Open questions for this draft:
-- Confirm the "7 business days" commitment with engineering before it goes into an automated email.
-- Which videos and lengths? One overview video or one per step?
-- Is "one of the three sites" right for all new customers, or should we ask for all that apply?
+Bonafide Customer Success

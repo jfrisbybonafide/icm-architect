@@ -34,7 +34,7 @@ Use the Jira card on the ticket (the installed integration). That fills `si_jira
 
 ### 4. Workflows
 - **A. Welcome email:** ticket enters NEW CLOSED WON → branch on Customer type → send the matching welcome email (`templates/welcome-email-*.md`) to the deal's primary contact. Because there's one ticket per property, **send once per deal**: enroll on the deal (closed won) instead, or only the first ticket per company that day.
-- **B. Platform access email:** ticket enters Send Platform Access → send `templates/turnover-email.md` once per deal (same de-duplication).
+- **B. Platform access email:** ticket enters Send Platform Access → send `templates/turnover-email*.md (new / existing customer)` once per deal (same de-duplication).
 - **C. Overdue alerts** to the ticket owner: NEW CLOSED WON or Pre Initialization > 1 business day; Receive Confirmation… > 7 days; Send Platform Access > 1 day.
 - Check the account's Service Hub tier supports ticket-based workflows.
 

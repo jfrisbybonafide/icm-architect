@@ -1,24 +1,23 @@
-# Welcome email: existing customer adding properties (DRAFT v1)
+# Email 1: welcome, existing customer adding properties (DRAFT v2)
 
-Same as the new-customer version, except for the subdomain section: we already have their domain, so we don't ask for a contact or permission.
+**Sent:** automatically when the deal for added properties closes, once per deal. Shorter: they already have a login and a subdomain.
 
-**Subject:** {{company.name}}: your new properties are being added to Bonafide
+---
+
+**Subject:** {{company.name}}: we've started adding your new properties
 
 Hi {{contact.firstname}},
 
-Thank you for adding more properties to Bonafide.
+Thank you for adding more properties to Bonafide. **We've already started setting them up**, and there's nothing you need to send us.
 
-**We've already started.** The new properties are being set up now, and we plan to have them live within [7 business days]. There's nothing you need to send us.
+**What happens next**
+1. **Within 7 business days** the new properties will be live in your Bonafide dashboard, alongside your existing ones. We'll email you as soon as they are, with their starting AI Alignment Scores.
+2. **Your subdomain:** they'll be added to your existing Bonafide subdomain automatically. No action needed.
+   *If one of the new properties has its own website you'd like it on as well, reply all and copy whoever manages that domain, and we'll send them the setup step.*
+3. **New teammates?** Copy anyone who should have access on your reply and we'll add them.
 
-**What happens next:**
-1. **Now:** we build the new properties' data and add them to your AI alignment engine.
-2. **Within [7 business days]:** you'll get an email when they're live in your dashboard.
-3. **Your subdomain:** the new properties are added to your existing Bonafide subdomain ([existing subdomain]) automatically. No action is needed.
-
-[Only if a new property has its own website the customer controls:] If you'd also like a subdomain on **[property website]**, reply all and add the person who manages that domain.
-
-Questions? Book time here: [MEETING SCHEDULER LINK].
+**Questions?** Pick a time here: [BOOKING LINK], or just reply.
 
 Thanks,
 {{owner.firstname}}
-[signature]
+Bonafide Customer Success

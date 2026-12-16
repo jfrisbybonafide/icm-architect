@@ -12,7 +12,7 @@ Source: the Dec 15 call with your manager (`context/2026-12-15-onboarding-automa
 | 3 | Engineering builds + creates subdomain(s) | Jira ticket in Scoping | Engineering | Needs engineering lead to agree subdomain is part of the build |
 | 4 | Final review | Jira → Final Review | `/final-review KEY` | Built; needs dress rehearsal |
 | 5 | Production push confirmed | Jira status (today: Chat message) | `/final-review KEY post-prod` | Built |
-| 6 | Product turnover email | "Product turnover date" set in HubSpot | HubSpot workflow; skill sets the date after your yes | **Draft:** `templates/turnover-email.md` |
+| 6 | Product turnover email | "Product turnover date" set in HubSpot | HubSpot workflow; skill sets the date after your yes | **Draft:** `templates/turnover-email*.md (new / existing customer)` |
 | 7 | Baseline review call + subdomain check | Customer books from email; you chase strategic accounts | You | Manual |
 
 **Where you see it:** the command center (https://claude.ai/artifact/L4YF8pTV4gqBqfi7TCe12k) is your personal view and approval queue; HubSpot is the record and the leadership reports (`HUBSPOT-SETUP.md`).
@@ -28,7 +28,7 @@ Every step logs its date to `runs/timeline.csv` (close, handoff to dev, final re
 ## Phase 2: next 1–2 weeks
 1. **`/onboarding-ticket` reads the HubSpot ticket directly** (deal, company, contacts, properties, competitors) instead of a Chat task. The skill already tries this first; it needs the HubSpot connector to point at the company portal (today it's attached to an empty portal: see "Blockers").
 2. **Subdomain plan in every dev ticket:** existing customer → add to their existing subdomain; new customer → property site first (if they control the domain), then ownership, then management. Engineering creates them during the build, so they're ready for the turnover email.
-3. **Turnover email:** finalize `templates/turnover-email.md`. Decide the standard first password policy, the login link and the alignment-score overview (document first, video later).
+3. **Turnover email:** finalize `templates/turnover-email*.md (new / existing customer)`. Decide the standard first password policy, the login link and the alignment-score overview (document first, video later).
 4. **Trigger from Jira instead of Chat:** `/final-review KEY post-prod` sets the HubSpot "product turnover date" after your approval, and the HubSpot workflow sends the email. Later, a scheduled run (morning and mid-afternoon) can find tickets that reached production and start post-prod on its own.
 
 ## Phase 3: later, in parallel
