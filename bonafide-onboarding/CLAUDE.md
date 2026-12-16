@@ -4,9 +4,9 @@ This folder runs two workflows end to end from a single local Claude Code sessio
 
 | Command | What it does |
 |---|---|
-| `/onboarding-ticket` | Customer success task → crawl check → sheet validation → engineering-sheet rows → Jira ticket in Scoping |
+| `/onboarding-ticket` | HubSpot onboarding ticket or customer success task → crawl check → sheet validation → engineering-sheet rows → Jira ticket in Scoping |
 | `/final-review ADHOC-123` | Expected values → control panel checks → FAQ package check → verdict → Jira comment and status |
-| `/final-review ADHOC-123 post-prod` | After the developer pushes to production: verify the fix, draft the customer chat message |
+| `/final-review ADHOC-123 post-prod` | After the developer pushes to production: verify the fix, draft the customer chat message and the product turnover email |
 
 Start it from this folder so the skills load: `cd bonafide-onboarding && claude --chrome`.
 
@@ -17,6 +17,9 @@ Start it from this folder so the skills load: `cd bonafide-onboarding && claude 
 - `scripts/check_faq_package.py`: the Orchestration package checks.
 - `runs/<TICKET>/`: per-run working files (expected values, evidence, report). Git-ignored, because it holds customer data.
 - `archive/`: the ADHOC-372 prompts these skills were built from.
+- `ROADMAP.md`: what we're automating next (welcome email, turnover email, HubSpot and Jira triggers) and the open blockers.
+- `templates/`: welcome emails (new and existing customer) and the product turnover email: drafts for HubSpot.
+- `context/`: call notes and transcripts behind the roadmap (names replaced with roles).
 
 ## Rules for every run (non-negotiable)
 1. **One approval gate.** Nothing is posted, created, transitioned, reassigned, written to a sheet or sent in chat until the user has seen the exact text or rows and said yes. Show everything at one gate. Do not ask in pieces.

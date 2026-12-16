@@ -60,7 +60,7 @@ Ask: "Post this comment, move ADHOC-xxx to <status>, and reassign it to <develop
 
 ## Phase 6: act (only after yes)
 1. Post the comment with the Atlassian connector. For @-mentions use HTML content format with `<span data-type="mention" data-user-id="ACCOUNT_ID">@Name</span>`.
-2. Transition the status, using the transition the connector lists for the target status.
+2. Transition the status, using the transition the connector lists for the target status. Fill `final_review` with today in `runs/timeline.csv` for this ticket (add the row if missing).
 3. Reassign to the developer.
 4. Re-read the ticket and confirm all three took effect. Report the result. Close your browser tab group.
 
@@ -69,3 +69,7 @@ Ask: "Post this comment, move ADHOC-xxx to <status>, and reassign it to <develop
 2. If the last review had failures, re-check only those items in the QA control panel (and in production if `config.md` has its URL).
 3. Draft the customer chat message for the `cs-<customer>` space, in the team's usual form: "<Property list> onboarding data is in production" tagging the account contact and the Omni engineer. Find who to tag from earlier "in production" messages in that space (read in Chrome; do not type there).
 4. Approval gate: show the reply comment (if any), the chat message, and the proposed status (ask the user whether to close it as Closed: Done or leave it for the developer). After yes: post the Jira reply via the connector. For the chat message, open the space in Chrome, click into the message box, confirm focus, paste the approved text, and send. Then report what was done and remind the user to mark the customer success task done if you could not.
+5. **Product turnover.** At the same gate, also show:
+   - the turnover email filled in from `templates/turnover-email.md` (subdomain from the Jira ticket; leave any `[ ]` still undecided visibly unfilled), and
+   - the proposed HubSpot update: set "product turnover date" to today on the customer's onboarding ticket or deal (only if that property exists; check with the HubSpot connector and otherwise say the email must be sent by hand).
+   After yes, set the HubSpot property (that triggers the email workflow) and fill `prod` and `turnover` in `runs/timeline.csv` for this ticket. Report the close-to-turnover days if the close date is known.

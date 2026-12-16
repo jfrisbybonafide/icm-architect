@@ -32,7 +32,10 @@ Onboarding <N> additional properties for <Customer>.<One more sentence only if t
 - [ ] <Any special request, one line each>
 - [ ] All modules including orchestration (confirm whether brand data should be included for orchestration)
 - [ ] Add the properties to the context site (http://context.bonafide.ai )
+- [ ] Subdomain: <existing customer: add the properties to <existing subdomain> | new customer: create <subdomain> on <site, in priority order: property → ownership → management>> and post it on this ticket before the production push
 - [ ] Peers (see onboarding spreadsheet — compset already populated per property in the client data sheet)
 ```
 
 Leave out lines that don't apply (no Marriott properties → no product catalog line; no blocked brand → no ADHOC-256 line). Keep the wording otherwise as is: the team recognises it.
+
+**Subdomain line:** include it only once engineering has agreed to create subdomains during the build (see `ROADMAP.md` Blockers). Until then, leave it out and put the subdomain plan in the gate summary for the user.
