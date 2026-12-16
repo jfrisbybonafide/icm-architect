@@ -65,7 +65,7 @@ Show in one message:
 
 Ask: "Append these rows and create the ticket in Scoping?" Wait for an explicit yes. Apply any edits the user makes exactly.
 
-**Command center (preferred when available):** write the gate as one queue item (`dashboard/QUEUE.md`): kind `onboarding-ticket`, the crawl results, rows table, duplicates and the exact ticket in `text` (`editable: true` so the description can be adjusted), no `actions`, and `manual`: "append the rows to hospitalityOnboarding, create the ADHOC Task, move it to Scoping". The page then marks it `approved` and you run Phase 6 with the (possibly edited) text, then merge `status: done`.
+**Command center (preferred when available):** write the gate as one queue item (`dashboard/QUEUE.md`): kind `onboarding-ticket`, the crawl results, rows table, duplicates and the exact ticket in `text` (`editable: true` so the description can be adjusted), no `actions`, and `manual`: "append the rows to hospitalityOnboarding, create the ADHOC Task, move it to Scoping". The page then marks it `approved`. **That click is the approval: do not ask again in the terminal.** Run Phase 6 straight away with the (possibly edited) text, then merge `status: done`. Tell the user once, right after writing the item, "waiting in the command center", and poll `db_get` every ~30 s; do not also print the "Append these rows...?" question.
 
 ## Phase 6: act (only after yes)
 1. Append the rows with the Sheets connector (append after the last row; do not overwrite). Re-read the rows and confirm.

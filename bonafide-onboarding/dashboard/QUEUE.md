@@ -47,3 +47,10 @@ The `turnover` collection holds `turnover/<KEY> {key, date}` written by "Mark tu
 
 ## If the claude-artifacts tools aren't available in the local session
 Fall back to the terminal gate exactly as before. Check once with `db_query` on `queue`; if the tool doesn't exist, say so in the first progress line.
+
+## One approval, not two
+The Approve click is the only approval. Two things make it feel like two:
+1. A skill asking "yes?" in the terminal after the click. Skills must not (see their Phase 5).
+2. Claude Code's own tool-permission prompt when the skill then calls a write tool (sheet append, Jira create, HubSpot update), because the page can't run those chained steps. Fix on your machine: accept "always allow" once for each of those tools, or run `/fewer-permission-prompts`, or add them to your own `.claude/settings.local.json` allow list.
+
+When an item's steps are all `actions` (final-review, post-prod comment/transition/reassign), the page runs them itself and the terminal is not involved. Only `manual` steps (sheet append, Jira create + transition, chat send) run from the terminal.

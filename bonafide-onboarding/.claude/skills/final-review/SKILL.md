@@ -58,7 +58,7 @@ Show the user, in one message:
 
 Ask: "Post this comment, move ADHOC-xxx to <status>, and reassign it to <developer>?" Wait for an explicit yes. If the user edits the text, use their version exactly.
 
-**Command center (preferred when available):** instead of waiting in the terminal, write the gate as one queue item, as `dashboard/QUEUE.md` describes: kind `final-review`, the verdict in `summary`, the exact comment in `text` (HTML with mentions), and actions comment → transition → reassign. Tell the user it's waiting in the command center (link in `config.md`), then poll the item. On `done`, skip to Phase 6 step 4 (re-read and confirm). On `returned`, apply the note and queue a new item. On `failed`, re-read the ticket and report what took effect.
+**Command center (preferred when available):** instead of waiting in the terminal, write the gate as one queue item, as `dashboard/QUEUE.md` describes: kind `final-review`, the verdict in `summary`, the exact comment in `text` (HTML with mentions), and actions comment → transition → reassign. Tell the user it's waiting in the command center (link in `config.md`), then poll the item. Approval there is the only gate: never repeat the question in the terminal. On `done`, skip to Phase 6 step 4 (re-read and confirm). On `returned`, apply the note and queue a new item. On `failed`, re-read the ticket and report what took effect.
 
 ## Phase 6: act (only after yes)
 1. Post the comment with the Atlassian connector. For @-mentions use HTML content format with `<span data-type="mention" data-user-id="ACCOUNT_ID">@Name</span>`.
