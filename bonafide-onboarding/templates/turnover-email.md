@@ -7,7 +7,7 @@ The login line is a single button. Reviewing answers is framed as optional: that
 ---
 
 **Subject:** {{company.name}} is live in Bonafide
-**Preview text:** Your login, your starting point, and the two things to do first.
+**Preview text:** Your login, your starting point, and one quick setup step.
 
 Hi {{contact.firstname}},
 
