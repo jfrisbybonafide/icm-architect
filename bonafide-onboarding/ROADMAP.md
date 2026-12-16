@@ -31,6 +31,15 @@ Every step logs its date to `runs/timeline.csv` (close, handoff to dev, final re
 3. **Turnover email:** finalize `templates/turnover-email*.md (new / existing customer)`. Decide the standard first password policy, the login link and the alignment-score overview (document first, video later).
 4. **Trigger from Jira instead of Chat:** `/final-review KEY post-prod` sets the HubSpot "product turnover date" after your approval, and the HubSpot workflow sends the email. Later, a scheduled run (morning and mid-afternoon) can find tickets that reached production and start post-prod on its own.
 
+## The "handoff agent" (Dec 14 call), and how it maps
+Leadership asked for an agent that, the moment a deal closes, pulls property name, address, parent, brand, subdomain and peers from the HubSpot record, writes the engineering sheet and kicks off engineering: target "within 30 seconds". That is `/onboarding-ticket`, not a separate tool. What it still lacks:
+1. **The trigger.** Today you start it. Next: a scheduled run (e.g. hourly) that looks for new tickets in NEW CLOSED WON and prepares everything up to the approval gate, so you only click Approve in the command center. Fully hands-off (no gate) only after a few clean runs and the manager's OK.
+2. **Contract fields.** Systems of record, parent and its role (owner / manager / brand), subdomain choice and strategic flag should be captured at contracting (HubSpot properties, see HUBSPOT-SETUP.md) so nothing has to be looked up afterwards.
+3. **The peer prompt** the team uses today, saved in `config.md`.
+4. **Who checks the bot's data before engineering** (proposed: the deal owner; missing fields go to the deal owner, never the customer).
+
+The engineering sheet (`hospitalityOnboarding`) is still how engineering receives the build, so the skill keeps writing it. What's retired is the *customer-facing* onboarding sheet or form.
+
 ## Phase 3: later, in parallel
 - Reduce the dev handoff to "review and submit" (already the shape of `/onboarding-ticket`'s single approval gate).
 - Customer-facing agent pointed at the help site and the Omni alignment dashboard. **Before building:** find out who (if anyone) is already working on it and when clients get the Omni dashboard in their own control panel.
