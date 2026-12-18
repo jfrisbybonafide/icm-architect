@@ -19,6 +19,7 @@ Start it from this folder so the skills load: `cd bonafide-onboarding && claude 
 - `archive/`: the ADHOC-372 prompts these skills were built from.
 - `ROADMAP.md`: what we're automating next (welcome email, turnover email, HubSpot and Jira triggers) and the open blockers.
 - `dashboard/`: the command center page (`index.html`) and its approval-queue format (`QUEUE.md`). Live at https://claude.ai/artifact/L4YF8pTV4gqBqfi7TCe12k
+- `FLOW.md`: current vs goal onboarding flow, step by step.
 - `HUBSPOT-SETUP.md`: what to build in HubSpot (pipeline stages, properties, workflows, reports).
 - `templates/`: welcome emails (new and existing customer) and the product turnover email: drafts for HubSpot.
 - `context/`: call notes and transcripts behind the roadmap (names replaced with roles).
